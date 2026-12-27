@@ -70,15 +70,61 @@ button:disabled{background:var(--off);border-color:var(--off);color:var(--offtex
 .boot{display:flex;align-items:center;justify-content:center;min-height:100vh;font:32px var(--crt);color:var(--cyan)}
 
 /* ---- CRT izbornik i pravila ---- */
-.menu{padding-top:40px}
-.menu .logo{font-size:30px;margin:10px 0 36px}
-.menu nav{border:2px solid var(--line);border-radius:10px;padding:14px 18px;background:radial-gradient(ellipse at 50% 40%,rgba(127,246,255,.07),transparent 70%)}
 .legal{font-size:14px;line-height:1.45;color:var(--muted);text-align:center;margin-top:34px}
 .legal a{color:var(--muted)}
 .rules h1{font:18px/1.5 var(--pixel);color:var(--cyan);text-align:center;margin:24px 0 8px}
 .rules ol,.rules ul{padding-left:24px;margin:0}
 .rules li{font-size:17px;line-height:1.5;margin:0 0 12px}
 .rules b{color:var(--yellow);font-weight:700}
+
+/* ---- izbor igre ---- */
+.pick h1{font:18px/1.5 var(--pixel);color:var(--cyan);text-align:center;margin:0 0 22px}
+.pick{padding-top:34px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 4px 0 0}
+.game{margin:0;padding:8px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;border-radius:8px;box-shadow:4px 4px 0 var(--pink)}
+.game:hover,.game:focus-visible{border-color:var(--cyan);outline:none}
+.game .art{position:relative;display:block;width:100%;aspect-ratio:4/3;background:var(--bcard);border-radius:4px;overflow:hidden}
+.game .art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.art svg{display:block;width:100%;height:100%}
+.game:hover .art svg,.game:focus-visible .art svg{animation:bob .7s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4%)}}
+.game .gn{font:13px/1.4 var(--pixel);margin:14px 0 6px}
+.game .gp{font:24px/1 var(--crt);color:var(--yellow)}
+.joinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0 4px 0 0}
+.joinrow input,.joinrow button{margin:0}
+.joinrow button{width:auto}
+.pick .links{margin-top:18px}
+.pick .links .crtbtn{font-size:28px}
+.gamehead{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 22px}
+.gamehead .art{width:150px;aspect-ratio:4/3;background:var(--bcard);border-radius:6px;overflow:hidden}
+.gamehead h1{font:22px/1.4 var(--pixel);color:var(--cyan);margin:18px 0 8px}
+.gamehead p{font-size:17px;line-height:1.4;margin:0;color:var(--muted)}
+.gamehead .gp{font:26px/1 var(--crt);color:var(--yellow);margin-top:10px}
+
+/* ---- Isti mozak ---- */
+.mzq{font:36px/1.1 var(--crt);color:var(--cyan);text-align:center;margin:26px 0 16px;text-wrap:balance}
+.mzwords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 4px 0 0}
+.mzw{background:var(--wcard);color:var(--wtext);border:2px solid var(--wtext);border-radius:10px;box-shadow:4px 4px 0 var(--pink);min-height:84px;padding:12px 10px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
+.mzw b{font:700 21px/1.2 var(--sans);overflow-wrap:anywhere}
+.mzw .by{max-width:100%;font:700 14px/1.2 var(--sans);color:#5B5468;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mzw.hit{background:var(--yellow);box-shadow:4px 4px 0 var(--cyan)}
+.mzw.hit .by{color:#3A2E05}
+.mzw:last-child:nth-child(odd){grid-column:1/-1}
+.mzwords.pop .mzw{animation:mzpop .4s cubic-bezier(.2,1.4,.4,1) both}
+.mzwords.pop .mzw:nth-child(2){animation-delay:.12s}.mzwords.pop .mzw:nth-child(n+3){animation-delay:.24s}
+@keyframes mzpop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+#mzform{margin-top:18px}
+#mzform input{font-size:22px;font-weight:700;text-align:center;height:62px}
+.mzstat{min-height:24px;text-align:center;color:var(--muted);font-weight:700;font-size:16px;margin:12px 0 0}
+.champ .nm.mzwin{font:56px/1.05 var(--crt)}
+.mzold{text-align:center;color:var(--muted);font-size:15px;line-height:1.5;margin:18px 0 0;overflow-wrap:anywhere}
+.mzhost{margin-top:20px}
+.mzpath{list-style:none;margin:0 0 18px;padding:0;border:2px solid var(--line);border-radius:10px;background:var(--surf)}
+.mzpath li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line);font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.mzpath li:last-child{border-bottom:0}
+.mzpath .rn{font:26px/1 var(--crt);color:var(--cyan)}
+.mzpath .plus{color:var(--muted);font-weight:500}
+.mzpath .hitw{color:var(--yellow)}
 
 /* ---- gornja traka ---- */
 /* visina: 48 (red) + 6 (traka timera) + 2 (obrub) = 56 px */
@@ -228,11 +274,12 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const ERR = {
   NEMA_SOBE:"Soba s tim kodom ne postoji.", NEMA_IGRACA:"Više nisi u sobi.", IME_ZAUZETO:"To ime je već u sobi. Uzmi drugo.",
-  IME_PRAZNO:"Upiši ime.", SOBA_PUNA:"Soba je puna (20 igrača).", PREMALO_IGRACA:"Treba barem 3 igrača.",
+  IME_PRAZNO:"Upiši ime.", SOBA_PUNA:"Soba je puna (20 igrača).", PREMALO_IGRACA:"Premalo igrača za ovu igru.",
   SAMO_HOST:"To može samo host.", IGRA_TRAJE:"Igra je već u tijeku.", NIJE_VRIJEME:"Prekasno, runda je otišla dalje.",
   CEKAS_RUNDU:"Uključuješ se od sljedeće runde.", VEC_BACENO:"Već si bacio.", KRIVI_BROJ:"Odaberi točan broj karata.",
   NIJE_TVOJA_KARTA:"Ta karta više nije u tvojoj ruci.", NE_ZA_SEBE:"Ne možeš glasati za sebe.", VEC_DODANO:"Već si dodao odgovor u ovoj igri.",
-  PREKRATKO:"Odgovor je prekratak.", PREDUGO:"Najviše 80 znakova."
+  PREKRATKO:"Odgovor je prekratak.", PREDUGO:"Najviše 80 znakova.",
+  VEC_BILO:"Ta riječ je već bila. Smisli novu.", RIJEC_PRAZNA:"Upiši riječ.", RIJEC_PREDUGA:"Najviše 30 znakova.", NEMA_IGRE:"Ta igra ne postoji."
 };
 const ls = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
 
@@ -244,11 +291,12 @@ let wakeOn = ls.get("bf_wake") !== "0", wakeLock = null;
 let lifted = null, drag = null;                 // podignuta karta u lepezi
 let flip = { k: "", ids: new Set() };           // okrenute karte u glasanju, po rundi
 let tot = { k: "", v: 0 };                      // ukupno trajanje faze za traku timera
-const DUR = { playing: 60, voting: 30 };
-// Ekrani izvan sobe: "splash" (ulaz), "menu" (CRT izbornik), "rules" (pravila), "home" (upis imena i koda)
+const DUR = { playing: 60, voting: 30, mz_pisanje: 45, mz_otkrij: 8 };
+// Ekrani izvan sobe: "splash" (ulaz), "menu" (izbor igre), "rules" (pravila), "home" (upis imena i koda)
 let view = "splash";
 let bootWait = !!token;                          // ima token: čekaj get_state, da povratak u sobu ne ide kroz ulaz
-let typedOnce = false, typeRun = 0;              // tipkanje izbornika jednom po posjetu
+let game = "karte", joinCode = "";               // odabrana igra za novu sobu; kod upisan na izboru igre
+let mzDraft = "";                                // riječ koja se upravo tipka (Isti mozak)
 let ask18 = false;                               // je li otvoren prozor za potvrdu 18+
 const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 const $ = s => document.querySelector(s);
@@ -281,11 +329,11 @@ function ping(){ try { channel && channel.send({ type:"broadcast", event:"refres
 async function refresh(){
   if (!token) { S = null; render(); return; }
   try {
-    const d = await call("get_state", { p_token: token });
+    const d = await call("get_state2", { p_token: token });
     if (d && d.error === "NEMA_IGRACA") { ls.del("bf_token"); token = null; S = null; render(); return; }
     offset = new Date(d.server_now).getTime() - Date.now();
     const prev = S; S = d;
-    if (!prev || prev.room.round !== S.room.round || prev.room.phase !== S.room.phase) { sel = []; voteSel = null; }
+    if (!prev || prev.room.round !== S.room.round || prev.room.phase !== S.room.phase) { sel = []; voteSel = null; mzDraft = ""; }
     sel = sel.filter(id => S.me.hand.some(h => h.id === id));
     // stalni redoslijed ruke: karte koje već imaš ostaju na istom mjestu, nova karta ide na kraj
     const pos = new Map(handOrder.map((id, i) => [id, i]));
@@ -325,7 +373,7 @@ function timerPct(s){
 function tickTimer(){
   const el = $("#timer"); if (!el) return; const s = secondsLeft(); if (s === null) return;
   el.textContent = fmtT(s);
-  const bar = $("#topbar"); bar && bar.classList.toggle("low", s <= 10);
+  const bar = $("#topbar"); bar && bar.classList.toggle("low", s <= 10 && S.room.phase !== "mz_otkrij");
   const f = $("#tfill"); f && (f.style.width = timerPct(s) + "%");
   if (s === 0) refresh();
 }
@@ -341,17 +389,40 @@ const CROWN = `<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24
 const linkK = () => (new URLSearchParams(location.search).get("k") || "").toUpperCase();
 const MENU_ICON = `<svg aria-hidden="true" width="24" height="20" viewBox="0 0 24 20" fill="#F1EEFA"><rect y="0" width="24" height="4"/><rect y="8" width="24" height="4"/><rect y="16" width="24" height="4"/></svg>`;
 
+// ---- Igre ----
+// Nova igra = novi unos ovdje (sličica je mreža 16 x 12, slova su boje iz PIX) + ekrani i pravila.
+const PIX = { c: "#7FF6FF", p: "#FF3FA4", y: "#FFCF3F", w: "#FFFDF8", k: "#0D0B14" };
+const GAMES = {
+  karte: { name: "KARTE", min: 3, desc: "Popuni prazninu najgorim mogućim odgovorom. Ekipa glasa.", art: [
+    "................","..cccccc........","..cccccc.wwwwww.","..cckkcc.wwwwww.","..ckcckc.wwppww.","..cccckc.wwppww.",
+    "..ccckcc.wppppw.","..cccccc.wppppw.","..ccckcc.wwppww.","..cccccc.wwwwww.",".........wwwwww.","................"] },
+  mozak: { name: "ISTI MOZAK", min: 2, desc: "Pišite riječi istovremeno dok ne napišete istu.", art: [
+    "................","...pppp..cccc...","..ppppppcccccc..",".pppkpppcckcccc.",".ppkppppcccckcc.",".pppppkpckccccc.",
+    ".ppkppppcccckcc.","..pppkppcckccc..","...pppppccccc...",".....ppp.cc.....",".......yy.......","................"] }
+};
+const gameOf = () => (S && S.room.game && GAMES[S.room.game]) ? S.room.game : "karte";
+function artHTML(id){
+  return `<span class="art" aria-hidden="true"><svg viewBox="0 0 16 12" shape-rendering="crispEdges">${GAMES[id].art.map((r, y) => [...r].map((q, x) => PIX[q] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${PIX[q]}"/>` : "").join("")).join("")}</svg></span>`;
+}
+function gamesHTML(){
+  return `<div class="games">${Object.keys(GAMES).map(id => `<button class="game" data-game="${id}">${artHTML(id)}<span class="gn">${GAMES[id].name}</span><span class="gp">${GAMES[id].min}+ igrača</span></button>`).join("")}</div>`;
+}
+function bindGames(root, fn){ root.querySelectorAll("[data-game]").forEach(b => b.onclick = () => fn(b.dataset.game)); }
+
 // ---- Prikaz ----
 function render(){
   // server_now se mijenja svake 2 s; bez njega u ključu ekran se ne crta ispočetka bez potrebe (i ne prekida animacije)
   const key = JSON.stringify([S ? { ...S, server_now: null } : null, sel, voteSel, wakeOn, view, bootWait && !!token]);
   if (key === lastKey) return; lastKey = key;
+  // Isti mozak: dok tipkaš, polje se ne crta ispočetka (inače bi se na mobitelu spustila tipkovnica)
+  const mf = $("#mzform");
+  if (mf && S && S.room.phase === "mz_pisanje" && !S.me.submitted && mf.dataset.k === mzKey()) { $("#mzstat").innerHTML = mzWait(); return; }
   drag = null;
   const app = $("#app");
   if (!S) {
     if (token && bootWait) { app.className = "app"; app.innerHTML = `<div class="boot" role="status">UČITAVAM<span class="cursor">_</span></div>`; return; }
     if (view === "splash") { app.className = "app"; app.innerHTML = splashHTML(); bindSplash(); return; }
-    if (view === "menu") { app.className = "app scan"; app.innerHTML = menuHTML(); bindMenu(); return; }
+    if (view === "menu") { app.className = "app"; app.innerHTML = menuHTML(); bindMenu(); return; }
     if (view === "rules") { app.className = "app"; app.innerHTML = rulesHTML(); $("#backBtn").onclick = () => go("menu"); window.scrollTo(0, 0); return; }
     app.className = "app home"; app.innerHTML = homeHTML(); bindHome(); return;
   }
@@ -359,19 +430,21 @@ function render(){
   view = "menu";                                   // nakon izlaska iz sobe vraćamo se na izbornik, ne na ulaz
   const r = S.room, me = S.me;
   if (lifted !== null && !me.hand.some(h => h.id === lifted)) lifted = null;
-  const timed = r.ends_at && ["playing","voting","results"].includes(r.phase);
+  const timed = r.ends_at && ["playing","voting","results","mz_pisanje","mz_otkrij"].includes(r.phase);
   const s = timed ? secondsLeft() : null;
-  let h = `<div class="topbar ${timed && s !== null && s <= 10 ? "low" : ""}" id="topbar">${timed ? `<span class="tround"><small>RUNDA</small>${esc(r.round)}/${MAX_ROUNDS}</span>` : `<span class="tcode">${esc(r.code)}</span>`}${timed ? `<span class="tnum" id="timer">${fmtT(s)}</span>` : `<span class="tlogo">BEZ FILTERA</span>`}<button class="menubtn" id="menuBtn" aria-label="Izbornik" aria-haspopup="dialog">${MENU_ICON}</button>${timed ? `<div class="tstrip"><i id="tfill" style="width:${timerPct(s)}%"></i></div>` : `<div class="tspace"></div>`}</div>`;
+  let h = `<div class="topbar ${timed && s !== null && s <= 10 && r.phase !== "mz_otkrij" ? "low" : ""}" id="topbar">${timed ? `<span class="tround"><small>RUNDA</small>${esc(r.round)}/${esc(r.max_rounds || MAX_ROUNDS)}</span>` : `<span class="tcode">${esc(r.code)}</span>`}${timed ? `<span class="tnum" id="timer">${fmtT(s)}</span>` : `<span class="tlogo">BEZ FILTERA</span>`}<button class="menubtn" id="menuBtn" aria-label="Izbornik" aria-haspopup="dialog">${MENU_ICON}</button>${timed ? `<div class="tstrip"><i id="tfill" style="width:${timerPct(s)}%"></i></div>` : `<div class="tspace"></div>`}</div>`;
   const handMode = r.phase === "playing" && !me.waiting && !me.submitted;
   const fit = !me.waiting && (r.phase === "voting" || r.phase === "results");
   if (r.phase === "lobby") h += lobbyHTML();
-  else if (r.phase === "ended") h += endedHTML();
+  else if (r.phase === "ended") h += gameOf() === "mozak" ? mzEndHTML() : endedHTML();
+  else if (r.phase === "mz_pisanje") h += mzWriteHTML();
+  else if (r.phase === "mz_otkrij") h += mzRevealHTML();
   else if (me.waiting) h += waitingHTML();
   else if (r.phase === "playing") h += playingHTML();
   else if (r.phase === "voting") h += votingHTML();
   else if (r.phase === "results") h += resultsHTML();
   // licenca samo u predvorju i na kraju igre (tijekom igre je u ☰ → Pravila), da ne gura ekrane runde u skrolanje
-  if (r.phase === "lobby" || r.phase === "ended") h += `<div class="footer">${LICENCA}</div>`;
+  if (gameOf() === "karte" && (r.phase === "lobby" || r.phase === "ended")) h += `<div class="footer">${LICENCA}</div>`;
   app.className = "app" + (handMode ? " handmode" : "") + (fit ? " fit" : "");
   app.innerHTML = h;
   bindGame();
@@ -417,45 +490,34 @@ function bindSplash(){
   const el = $("#splash"); let gone = false;
   el.onclick = () => {
     if (gone) return; gone = true;
-    const next = linkK() ? "home" : "menu";
+    if (linkK()) joinCode = linkK();
+    const next = joinCode ? "home" : "menu";
     if (REDUCED) { go(next); return; }
     el.classList.add("enter");
     setTimeout(() => go(next), 820);
   };
 }
 
-// ---- CRT izbornik ----
-const MENU = [
-  { id: "mPlay", t: "> KRENI IGRATI" },
-  { id: "mRules", t: "> PRAVILA" },
-  { id: "mLogin", t: "> PRIJAVA / REGISTRACIJA", soon: true }
-];
+// ---- Izbor igre ----
 function menuHTML(){
-  const full = typedOnce || REDUCED;
-  return `<div class="menu"><h1 class="logo"><span>BEZ</span><span>FILTERA</span></h1>
-  <nav aria-label="Glavni izbornik">${MENU.map((m, i) => `<button class="crtbtn ${m.soon ? "soon" : ""}" id="${m.id}" aria-label="${esc(m.t.slice(2))}${m.soon ? ", uskoro" : ""}"><span class="tt">${full ? esc(m.t) : ""}</span>${m.soon ? `<span class="tagsoon" ${full ? "" : 'style="visibility:hidden"'}>USKORO</span>` : ""}${i === MENU.length - 1 ? `<span class="cursor" ${full ? "" : 'style="visibility:hidden"'}>_</span>` : ""}</button>`).join("")}</nav>
+  return `<div class="pick"><h1 class="glow">ODABERI IGRU</h1>
+  ${gamesHTML()}
+  <div class="or">ili uđi s kodom</div>
+  <form class="joinrow" id="codeForm"><input id="code" class="code-input" placeholder="KOD" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Kod sobe"><button class="secondary">Uđi</button></form>
+  <div class="links"><button class="crtbtn" id="mRules">&gt; PRAVILA</button>
+  <button class="crtbtn soon" id="mLogin" aria-label="Prijava / registracija, uskoro">&gt; PRIJAVA<span class="tagsoon">USKORO</span></button></div>
   <div class="legal">Igra sadrži sadržaj za odrasle. Namijenjeno osobama starijima od 18 godina.<br><br>${LICENCA}</div></div>`;
 }
 function bindMenu(){
-  $("#mPlay").onclick = () => go("home");
+  bindGames($("#app"), id => { game = id; joinCode = ""; go("home"); window.scrollTo(0, 0); });
+  $("#codeForm").onsubmit = e => {
+    e.preventDefault();
+    const c = $("#code").value.trim().toUpperCase();
+    if (c.length !== 4) { toast("Kod ima 4 slova."); return; }
+    joinCode = c; go("home"); window.scrollTo(0, 0);
+  };
   $("#mRules").onclick = () => go("rules");
   $("#mLogin").onclick = () => toast2("Uskoro!");
-  if (typedOnce || REDUCED) { typedOnce = true; return; }
-  typedOnce = true;                                  // i kad netko klikne prije kraja, sljedeći put se izbornik ne tipka ponovno
-  const run = ++typeRun;
-  let mi = 0, ci = 0;
-  const step = () => {
-    if (run !== typeRun || view !== "menu") return;          // korisnik je otišao s izbornika
-    const m = MENU[mi], el = document.querySelector(`#${m.id} .tt`); if (!el) return;
-    ci++; el.textContent = m.t.slice(0, ci);
-    if (ci >= m.t.length) {
-      const b = $("#" + m.id); b.querySelectorAll(".tagsoon,.cursor").forEach(x => x.style.visibility = "");
-      mi++; ci = 0;
-      if (mi >= MENU.length) { typedOnce = true; return; }
-    }
-    setTimeout(step, 55);
-  };
-  setTimeout(step, 250);
 }
 
 // ---- Pravila ----
@@ -478,29 +540,43 @@ const RULES_HTML = `<h2>KAKO SE IGRA</h2>
     <li><b>18+</b>: vulgarno i neugodno. Uključuje host.</li>
     <li><b>Klasici</b>: hrvatske verzije poznatih karata, prema Cards Against Humanity (licenca CC BY-NC-SA).</li>
   </ul>`;
+const RULES_MOZAK = `<h2>KAKO SE IGRA</h2>
+  <ol>
+    <li>Igraju <b>2 ili više igrača</b>, svatko na svom mobitelu. Može i na daljinu.</li>
+    <li>U prvoj rundi svatko upiše <b>bilo koju riječ</b>. Nitko ne vidi tuđu dok svi ne upišu.</li>
+    <li>Kad se riječi otkriju, svi smišljaju <b>novu riječ koja povezuje prethodne</b>. Bez dogovaranja.</li>
+    <li>Pobjeđujete zajedno kad <b>više od pola ekipe</b> napiše istu riječ. Udvoje to znači oboje.</li>
+    <li>Riječ koja je već bila <b>ne smije se ponoviti</b>.</li>
+    <li>Velika slova i kvačice nisu bitni. Ako ste napisali gotovo isto (npr. pas i psi), host može <b>priznati</b> pogodak.</li>
+    <li>Imate <b>45 sekundi</b> po rundi i najviše <b>10 rundi</b>.</li>
+  </ol>`;
+const rulesOf = id => id === "mozak" ? RULES_MOZAK : RULES_HTML;
 function rulesHTML(){
   return `<div class="rules"><h1 class="glow">PRAVILA</h1>
-  ${RULES_HTML}
+  <h2 style="color:var(--pink)">KARTE</h2>${RULES_HTML}
+  <h2 style="color:var(--pink);margin-top:44px">ISTI MOZAK</h2>${RULES_MOZAK}
   <button class="crtbtn" id="backBtn" style="margin-top:20px">&gt; NAZAD<span class="cursor">_</span></button></div>`;
 }
 
 // ---- Upis imena (stari početni ekran) ----
 function homeHTML(){
-  const k = linkK();
-  return `<h1 class="logo"><span>BEZ</span><span>FILTERA</span></h1>
-  <p class="tagline muted">Kartaška igra za ekipu. Svatko na svom mobitelu.</p>
-  <input id="name" placeholder="Tvoje ime" maxlength="20" value="${esc(ls.get("bf_name") || "")}" autocomplete="nickname" aria-label="Tvoje ime">
-  ${k ? "" : `<button class="primary" id="createBtn">Napravi sobu</button><div class="or">ili uđi u postojeću</div>`}
-  <input id="code" class="code-input" placeholder="KOD" maxlength="4" value="${esc(k)}" autocomplete="off" aria-label="Kod sobe">
-  <button class="${k ? "primary" : "secondary"}" id="joinBtn">Uđi u sobu</button>
-  ${k ? `<div class="or"><a href="${location.pathname}">ili napravi novu sobu</a></div>` : `<button class="crtbtn" id="backBtn" style="margin-top:14px">&gt; NAZAD</button>`}`;
+  const name = `<input id="name" placeholder="Tvoje ime" maxlength="20" value="${esc(ls.get("bf_name") || "")}" autocomplete="nickname" aria-label="Tvoje ime">`;
+  if (joinCode) return `<h1 class="logo"><span>BEZ</span><span>FILTERA</span></h1>
+  <p class="tagline muted">Upiši ime i uđi ekipi u sobu.</p>${name}
+  <input id="code" class="code-input" placeholder="KOD" maxlength="4" value="${esc(joinCode)}" autocomplete="off" autocapitalize="characters" aria-label="Kod sobe">
+  <button class="primary" id="joinBtn">Uđi u sobu</button>
+  <button class="crtbtn" id="backBtn" style="margin-top:14px">&gt; SVE IGRE</button>`;
+  const g = GAMES[game];
+  return `<div class="gamehead">${artHTML(game)}<h1 class="glow">${g.name}</h1><p>${g.desc}</p><div class="gp">${g.min}+ igrača</div></div>
+  ${name}<button class="primary" id="createBtn">Napravi sobu</button>
+  <button class="crtbtn" id="backBtn" style="margin-top:14px">&gt; NAZAD</button>`;
 }
 function bindHome(){
   const nm = () => { const v = $("#name").value.trim(); if (!v) { toast(ERR.IME_PRAZNO); return null; } ls.set("bf_name", v); return v; };
-  const done = d => { token = d.token; ls.set("bf_token", token); history.replaceState(null, "", location.pathname); };
-  $("#createBtn") && ($("#createBtn").onclick = () => { const n = nm(); if (n) act("create_room", { p_name: n }, done); });
-  $("#joinBtn").onclick = () => { const n = nm(); const c = $("#code").value.trim().toUpperCase(); if (!n) return; if (c.length !== 4) { toast("Kod ima 4 slova."); return; } act("join_room", { p_code: c, p_name: n }, done); };
-  $("#backBtn") && ($("#backBtn").onclick = () => go("menu"));
+  const done = d => { token = d.token; joinCode = ""; ls.set("bf_token", token); history.replaceState(null, "", location.pathname); };
+  $("#createBtn") && ($("#createBtn").onclick = () => { const n = nm(); if (n) act("create_room2", { p_name: n, p_game: game }, done); });
+  $("#joinBtn") && ($("#joinBtn").onclick = () => { const n = nm(); const c = $("#code").value.trim().toUpperCase(); if (!n) return; if (c.length !== 4) { toast("Kod ima 4 slova."); return; } act("join_room", { p_code: c, p_name: n }, done); });
+  $("#backBtn").onclick = () => { joinCode = ""; history.replaceState(null, "", location.pathname); go("menu"); };
 }
 
 // ---- Potvrda za 18+ ----
@@ -516,7 +592,7 @@ function sheet18(onYes, onNo){
   });
 }
 function check18(){
-  if (!S || ask18 || !S.room.include_18 || ls.get("bf_18ok") === "1") return;
+  if (!S || ask18 || gameOf() !== "karte" || !S.room.include_18 || ls.get("bf_18ok") === "1") return;
   if ($("#overlay").innerHTML) return;             // drugi prozor je otvoren; pitamo kad se zatvori
   const host = S.me.is_host, lobby = S.room.phase === "lobby";
   sheet18(null, () => {
@@ -530,7 +606,7 @@ async function leaveRoom(){
 }
 
 function playersHTML(showDone){
-  return `<div class="players">${S.players.map(p => `<div class="prow ${p.present ? "" : "away"}"><span class="pn"><span class="nm1">${esc(p.name)}</span>${p.host ? '<span class="tag">host</span>' : ""}${p.waiting ? '<span class="tag">od sljedeće runde</span>' : ""}${!p.present ? '<span class="tag">nije tu</span>' : ""}</span><span class="pr">${showDone && p.done ? '<span class="ok">✓</span> ' : ""}<span class="sc">${esc(p.score)}</span></span></div>`).join("")}</div>`;
+  return `<div class="players">${S.players.map(p => `<div class="prow ${p.present ? "" : "away"}"><span class="pn"><span class="nm1">${esc(p.name)}</span>${p.host ? '<span class="tag">host</span>' : ""}${p.waiting ? '<span class="tag">od sljedeće runde</span>' : ""}${!p.present ? '<span class="tag">nije tu</span>' : ""}</span><span class="pr">${showDone && p.done ? '<span class="ok">✓</span> ' : ""}${gameOf() === "karte" ? `<span class="sc">${esc(p.score)}</span>` : ""}</span></div>`).join("")}</div>`;
 }
 
 function wakeToggleHTML(){
@@ -540,17 +616,20 @@ function wakeToggleHTML(){
 function lobbyHTML(){
   const r = S.room, me = S.me, n = S.players.filter(p => p.present).length;
   const link = location.origin + location.pathname + "?k=" + r.code;
+  const karte = gameOf() === "karte", g = GAMES[gameOf()];
   return `<div class="codecard"><div class="lbl">Kod sobe</div><div class="bigcode">${esc(r.code)}</div><div class="lbl">Pokaži ekran ili pošalji poveznicu.</div></div>
   <button class="secondary" id="shareBtn" data-link="${esc(link)}">Kopiraj poveznicu</button>
+  <h2>IGRA</h2><div class="players"><div class="prow"><span class="pn">${g.name}</span><span class="pr tag">${g.min}+ igrača</span></div></div>
+  ${me.is_host ? `<button class="secondary" id="gameBtn">Promijeni igru</button>` : ""}
   <h2>IGRAČI (${S.players.length})</h2>${playersHTML(false)}
-  ${me.is_host ? `<h2>PAKETI</h2>
+  ${!karte ? (me.is_host ? "" : `<div class="note">Čekamo da host krene.</div>`) : me.is_host ? `<h2>PAKETI</h2>
     <label class="toggle">Pristojno <input type="checkbox" checked disabled></label>
     <label class="toggle">18+ <input type="checkbox" id="p18" ${r.include_18 ? "checked" : ""}></label>
     <label class="toggle">Klasici <input type="checkbox" id="pkl" ${r.include_klasici ? "checked" : ""}></label>`
   : `<div class="note">Paketi: Pristojno${r.include_18 ? " + 18+" : ""}${r.include_klasici ? " + Klasici" : ""}. Čekamo da host krene.</div>`}
   <h2>POSTAVKE</h2>${wakeToggleHTML()}
-  ${me.can_add ? `<button class="secondary" id="addBtn">Dodaj svoj odgovor</button>` : `<div class="note">Tvoj odgovor je dodan ✓</div>`}
-  ${me.is_host ? `<div class="bar"><div class="inner"><button class="primary" id="startBtn" ${n < r.min_players ? "disabled" : ""}>${n < r.min_players ? `Treba još ${r.min_players - n}` : "Kreni"}</button></div></div>` : ""}`;
+  ${!karte ? "" : me.can_add ? `<button class="secondary" id="addBtn">Dodaj svoj odgovor</button>` : `<div class="note">Tvoj odgovor je dodan ✓</div>`}
+  ${me.is_host ? `<div class="bar"><div class="inner"><button class="primary" id="startBtn" ${n < r.min_players ? "disabled" : ""}>${n < r.min_players ? `Fali još ${r.min_players - n} ${r.min_players - n === 1 ? "igrač" : "igrača"}` : "Kreni"}</button></div></div>` : ""}`;
 }
 
 // ---- Ruka (lepeza) ----
@@ -664,7 +743,62 @@ function endedHTML(){
   const champs = top ? S.players.filter(p => p.score === top.score) : [];
   return `<div class="champ">${CROWN}<div class="nm">${champs.map(p => esc(p.name)).join(" i ")}</div>${top ? `<div class="pts">${champs.length > 1 ? "dijele pobjedu sa" : "pobjeđuje sa"} ${esc(top.score)} ${top.score === 1 ? "bodom" : "bodova"}</div>` : ""}</div>
   <h2>KONAČNI POREDAK</h2>${playersHTML(false)}
-  ${S.me.is_host ? `<div class="bar"><div class="inner"><button class="primary" id="startBtn">Nova igra</button></div></div>` : `<div class="note">Host može pokrenuti novu igru.</div>`}`;
+  ${againHTML()}`;
+}
+function againHTML(){
+  return S.me.is_host ? `<button class="secondary" id="gameBtn">Druga igra</button><div class="bar"><div class="inner"><button class="primary" id="startBtn">Igraj opet</button></div></div>` : `<div class="note">Host može pokrenuti novu ili drugu igru.</div>`;
+}
+
+// ---- Isti mozak ----
+const mzKey = () => S.room.code + ":" + S.room.round;
+function mzWait(){
+  if (S.players.filter(p => p.present).length < 2) return "Čekamo da se vrati još netko.";
+  const left = S.players.filter(p => p.present && !p.done && p.id !== S.me.id).map(p => esc(p.name));
+  return left.length ? "Još pišu: " + left.join(", ") : "";
+}
+// Riječi jedne runde; iste se spajaju u jednu karticu, najčešća je označena ako ju je napisalo više ljudi
+function mzWordsHTML(rd, pop){
+  const g = new Map();
+  rd.words.forEach(w => { if (!g.has(w.key)) g.set(w.key, []); g.get(w.key).push(w); });
+  return `<div class="mzwords ${pop ? "pop" : ""}">${[...g.values()].sort((a, b) => b.length - a.length).map(l => `<div class="mzw ${l.length > 1 ? "hit" : ""}"><b>${esc(l[0].word)}</b><span class="by">${l.map(w => esc(w.player)).join(", ")}</span></div>`).join("")}</div>`;
+}
+function mzWriteHTML(){
+  const rds = S.mozak.rounds, last = rds[rds.length - 1];
+  const head = last ? `<p class="mzq">KOJA RIJEČ IH POVEZUJE?</p>${mzWordsHTML(last)}` : `<p class="mzq">UPIŠI BILO KOJU RIJEČ</p>`;
+  if (S.me.submitted) return `${head}<div class="note">Tvoja riječ: <b style="color:var(--yellow)">${esc(S.mozak.my_word)}</b></div><p class="mzstat">${mzWait()}</p>`;
+  const old = [...new Set(rds.slice(0, -1).flatMap(r => r.words.map(w => w.word)))];
+  return `${head}<form id="mzform" data-k="${esc(mzKey())}"><input id="mzin" maxlength="30" value="${esc(mzDraft)}" placeholder="Tvoja riječ" autocomplete="off" enterkeyhint="send" aria-label="Tvoja riječ"><button class="primary">Pošalji</button></form>
+  <p class="mzstat" id="mzstat">${mzWait()}</p>${old.length ? `<p class="mzold">Već bilo: ${old.map(esc).join(", ")}</p>` : ""}`;
+}
+function mzRevealHTML(){
+  const rds = S.mozak.rounds, last = rds[rds.length - 1];
+  return `<p class="mzq">NISTE ISTI MOZAK. JOŠ.</p>${last ? mzWordsHTML(last, true) : ""}
+  <p class="mzstat">${S.room.round >= S.room.max_rounds ? "To je bila zadnja runda." : "Sad smislite riječ koja ih povezuje."}</p>
+  ${S.me.is_host ? `<button class="secondary mzhost" id="mzOk">Priznaj kao isto</button>` : ""}`;
+}
+function mzEndHTML(){
+  const m = S.mozak, n = m.rounds.length;
+  const top = m.won ? `<div class="champ">${CROWN}<div class="nm mzwin">${esc(m.win_word)}</div><div class="pts">Isti mozak u ${n}. rundi!</div></div>`
+    : `<div class="champ"><div class="nm">${m.won === false ? "NISTE SE NAŠLI" : "IGRA PREKINUTA"}</div>${m.won === false ? `<div class="pts">${n} rundi, nijedna ista riječ.</div>` : ""}</div>`;
+  return `${top}${n ? `<h2>VAŠ PUT</h2><ol class="mzpath">${m.rounds.map((r, i) => `<li><span class="rn">${r.round}</span><span>${r.words.map(w => `<span class="${m.won && i === n - 1 ? "hitw" : ""}">${esc(w.word)}</span>`).join(' <span class="plus">+</span> ')}</span></li>`).join("")}</ol>` : ""}
+  ${againHTML()}`;
+}
+function bindMozak(){
+  const f = $("#mzform");
+  if (f) {
+    const inp = $("#mzin");
+    inp.oninput = () => { mzDraft = inp.value; };
+    inp.focus({ preventScroll: true });
+    f.onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) { toast(ERR.RIJEC_PRAZNA); return; } act("mozak_word", { p_token: token, p_round: S.room.round, p_word: inp.value }); };
+  }
+  $("#mzOk") && ($("#mzOk").onclick = () => act("mozak_accept", { p_token: token, p_round: S.room.round }));
+}
+// Host mijenja igru: ista soba, ista ekipa
+function openGames(){
+  sheet(`${menuHead("ODABERI IGRU")}${gamesHTML()}`, () => {
+    $("#xBtn").onclick = closeSheet;
+    bindGames($("#overlay"), id => { closeSheet(); act("set_game", { p_token: token, p_game: id }); });
+  });
 }
 
 
@@ -682,14 +816,16 @@ function set18(){
 function bindGame(){
   bindFan();
   bindFlips();
+  bindMozak();
   const b = id => document.getElementById(id);
   b("playBtn") && (b("playBtn").onclick = () => act("play_cards", { p_token: token, p_cards: sel }, () => { sel = []; lifted = null; }));
   b("voteBtn") && (b("voteBtn").onclick = () => voteSel && voteState().all && act("vote", { p_token: token, p_submission: voteSel }));
-  b("startBtn") && (b("startBtn").onclick = () => { if (wakeOn) lockWake(); act("start_game", { p_token: token }); });
+  b("startBtn") && (b("startBtn").onclick = () => { if (wakeOn) lockWake(); act("start_game2", { p_token: token }); });
   b("p18") && (b("p18").onchange = set18);
   b("pkl") && (b("pkl").onchange = () => act("set_packs", { p_token: token, p_18: b("p18").checked, p_klasici: b("pkl").checked }));
   b("wakeL") && (b("wakeL").onchange = toggleWake);
   b("addBtn") && (b("addBtn").onclick = openAdd);
+  b("gameBtn") && (b("gameBtn").onclick = openGames);
   b("menuBtn") && (b("menuBtn").onclick = openMenu);
   b("shareBtn") && (b("shareBtn").onclick = async () => { try { await navigator.clipboard.writeText(b("shareBtn").dataset.link); toast2("Poveznica kopirana. Pošalji je ekipi."); } catch(e) { toast2(b("shareBtn").dataset.link); } });
 }
@@ -719,12 +855,12 @@ function menuView(v){
   if (!S) { closeSheet(); return; }
   const back = `<button class="secondary" id="backM">Natrag</button>`;
   const bindSub = () => { $("#xBtn").onclick = closeSheet; $("#backM").onclick = () => menuView("main"); };
-  if (v === "score") { sheet(`${menuHead("BODOVI")}${playersHTML(false)}${back}`, bindSub); return; }
-  if (v === "rules") { sheet(`${menuHead("PRAVILA")}<div class="rules">${RULES_HTML}</div><p class="legal">${LICENCA}</p>${back}`, bindSub); return; }
-  const host = S.me.is_host, inGame = ["playing","voting","results"].includes(S.room.phase);
+  if (v === "score") { sheet(`${menuHead(gameOf() === "karte" ? "BODOVI" : "IGRAČI")}${playersHTML(false)}${back}`, bindSub); return; }
+  if (v === "rules") { sheet(`${menuHead("PRAVILA")}<div class="rules">${rulesOf(gameOf())}</div>${gameOf() === "karte" ? `<p class="legal">${LICENCA}</p>` : ""}${back}`, bindSub); return; }
+  const karte = gameOf() === "karte", host = S.me.is_host, inGame = ["playing","voting","results","mz_pisanje","mz_otkrij"].includes(S.room.phase);
   sheet(`${menuHead(`${esc(S.me.name)} · ${esc(S.room.code)}`)}
-  <button class="secondary mitem nav" id="mScore">Bodovi</button>
-  ${S.me.can_add ? `<button class="secondary mitem nav" id="mAdd">Dodaj svoj odgovor</button>` : ""}
+  <button class="secondary mitem nav" id="mScore">${karte ? "Bodovi" : "Igrači"}</button>
+  ${karte && S.me.can_add ? `<button class="secondary mitem nav" id="mAdd">Dodaj svoj odgovor</button>` : ""}
   <button class="secondary mitem nav" id="mRulesG">Pravila</button>
   <label class="toggle">Ekran uvijek upaljen <input type="checkbox" class="sw" id="wakeT" role="switch" ${wakeOn ? "checked" : ""}></label>
   ${host && inGame ? `<button class="secondary mitem" id="endBtn">Završi igru</button>` : ""}
@@ -734,8 +870,8 @@ function menuView(v){
     $("#mAdd") && ($("#mAdd").onclick = openAdd);
     $("#mRulesG").onclick = () => menuView("rules");
     $("#wakeT").onchange = toggleWake;
-    $("#endBtn") && ($("#endBtn").onclick = () => sheet(`<h3>ZAVRŠITI IGRU?</h3><p class="muted">Svima se prikazuje konačni poredak.</p><button class="primary" id="y">Da, završi</button><button class="secondary" id="n">Ne</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); act("end_game", { p_token: token }); }; }));
-    $("#leaveBtn").onclick = () => sheet(`<h3>IZAĆI IZ SOBE?</h3><p class="muted">Bodovi ti se gube. Možeš ući ponovno s kodom.</p><button class="danger" id="y">Izađi</button><button class="secondary" id="n">Ostani</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); leaveRoom(); }; });
+    $("#endBtn") && ($("#endBtn").onclick = () => sheet(`<h3>ZAVRŠITI IGRU?</h3><p class="muted">${karte ? "Svima se prikazuje konačni poredak." : "Partija se prekida za sve."}</p><button class="primary" id="y">Da, završi</button><button class="secondary" id="n">Ne</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); act("end_game", { p_token: token }); }; }));
+    $("#leaveBtn").onclick = () => sheet(`<h3>IZAĆI IZ SOBE?</h3><p class="muted">${karte ? "Bodovi ti se gube. " : ""}Možeš ući ponovno s kodom.</p><button class="danger" id="y">Izađi</button><button class="secondary" id="n">Ostani</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); leaveRoom(); }; });
   });
 }
 
