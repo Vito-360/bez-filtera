@@ -109,6 +109,8 @@ button:disabled{background:var(--off);border-color:var(--off);color:var(--offtex
 .mzw .by{max-width:100%;font:700 14px/1.2 var(--sans);color:#5B5468;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mzw.hit{background:var(--yellow);box-shadow:4px 4px 0 var(--cyan)}
 .mzw.hit .by{color:#3A2E05}
+.mzw[role=button]{cursor:pointer}
+.mzw.on{background:var(--sel);outline:3px solid var(--cyan)}
 .mzw:last-child:nth-child(odd){grid-column:1/-1}
 .mzwords.pop .mzw{animation:mzpop .4s cubic-bezier(.2,1.4,.4,1) both}
 .mzwords.pop .mzw:nth-child(2){animation-delay:.12s}.mzwords.pop .mzw:nth-child(n+3){animation-delay:.24s}
@@ -125,6 +127,56 @@ button:disabled{background:var(--off);border-color:var(--off);color:var(--offtex
 .mzpath .rn{font:26px/1 var(--crt);color:var(--cyan)}
 .mzpath .plus{color:var(--muted);font-weight:500}
 .mzpath .hitw{color:var(--yellow)}
+
+/* ---- bela ---- */
+.app.bela{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.blopp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.blp{border:2px solid var(--line);border-radius:8px;background:var(--surf);padding:7px 10px;min-width:0}
+.blp.on{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
+.blp.off{opacity:.55}
+.blp .r1{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:700;font-size:16px}
+.blp .r1 b{font:26px/1 var(--crt);color:var(--yellow);font-weight:400;flex:none}
+.blp .r2{color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blp .r2 i{font-style:normal;color:var(--pink);font-weight:700}
+.blp.me{margin-top:8px}
+.bltable{position:relative;flex:1 1 auto;min-height:176px;max-height:300px;margin:10px 0;border-radius:14px;border:3px solid #6B3E1C;background:#14532F}
+.bltable .tc{position:absolute;width:72px;left:50%;top:50%;border-radius:5px;display:block;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.tc.p0{transform:translate(-50%,-26%)}
+.tc.p1{transform:translate(28%,-68%) rotate(8deg)}
+.tc.p2{transform:translate(-128%,-68%) rotate(-8deg)}
+.tc.w{outline:4px solid var(--yellow)}
+.tc.new{animation:blin .22s ease-out}
+@keyframes blin{from{opacity:0;margin-top:26px}}
+.bladut{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);border-radius:6px;padding:3px 8px 3px 4px;font:700 13px/1.1 var(--sans);color:#F1EEFA}
+.blmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86%;text-align:center;font-weight:700;font-size:18px;line-height:1.4;color:#F1EEFA}
+.blzv{position:absolute;right:8px;top:8px;max-width:62%;background:rgba(0,0,0,.6);border-radius:6px;padding:4px 8px;font:700 13px/1.35 var(--sans);color:var(--yellow);text-align:right}
+.blhand{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;justify-content:center;margin:8px auto 0;width:100%;max-width:calc(var(--n) * 84px)}
+.blc{min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:5px;line-height:0;width:100%;transition:transform .1s}
+.blc:active:not(:disabled){transform:none;box-shadow:none}
+.mcx{display:block;width:100%}
+.mc{display:block;width:100%;aspect-ratio:240/387;background:url(bela-karte.webp) 0 0/800% 400% no-repeat;-webkit-user-drag:none}
+.blc.sel{transform:translateY(-7px);outline:4px solid var(--cyan)}
+.blc.sel:active:not(:disabled){transform:translateY(-7px)}
+.blsuits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.blsuits button{margin:0;padding:6px 2px;min-height:66px;box-shadow:none;background:#FCF7EA;color:#2A1B14;border-color:#2A1B14;font:700 14px/1.2 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.blact.hint:disabled{background:transparent;border:2px dashed var(--yellow);color:var(--yellow);font:30px/1 var(--crt)}
+.bltarget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 4px 0 0}
+.bltarget button{margin:0;font:32px/1 var(--crt);box-shadow:none}
+.bltarget button.sel{background:var(--pink);border-color:var(--pink);color:var(--onpink)}
+.blsuits button.sel{outline:4px solid var(--cyan)}
+.blact{margin:10px 0 0!important}
+.blinfo{min-height:22px;margin:8px 0 0;text-align:center;font-weight:700;font-size:15px;color:var(--muted)}
+.bltab{width:100%;border-collapse:collapse;border:2px solid var(--line);background:var(--surf);font-size:16px;margin:10px 0}
+.bltab th,.bltab td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.bltab th:first-child,.bltab td:first-child{text-align:left;padding-left:12px;color:var(--muted);font-weight:500}
+.bltab .sum td{font:28px/1 var(--crt);color:var(--yellow)}
+.bltab .sum td:first-child{font:700 16px var(--sans);color:var(--text)}
+.blres{font:34px/1.15 var(--crt);text-align:center;color:var(--cyan);margin:22px 0 4px}
+.blres.pad{color:var(--warn)}
+.bltable.mini{min-height:84px}
+@media (max-height:720px){.bltable{min-height:138px;margin:8px 0}.bltable .tc{width:56px}.blp{padding:4px 10px}.blopp{margin-top:8px}.blp.me{margin-top:0}.blhand{max-width:calc(var(--n) * 58px)}.blsuits{margin-top:8px}.blsuits button{min-height:54px;padding:3px 2px}.blsuits svg{width:26px;height:26px}.blact{margin-top:8px!important;min-height:48px}}
+.app.bela .bltable.mini{min-height:84px}
+@media (max-height:600px){.app.bela .bltable{min-height:112px}.app.bela .bltable.mini{min-height:56px}.bltable .tc{width:48px}.blhand{max-width:calc(var(--n) * 48px);gap:4px}.blp .r2{font-size:12px}.blmsg{font-size:16px}.blsuits button{min-height:46px}.blsuits svg{width:20px;height:20px}}
 
 /* ---- gornja traka ---- */
 /* visina: 48 (red) + 6 (traka timera) + 2 (obrub) = 56 px */
@@ -279,7 +331,7 @@ const ERR = {
   CEKAS_RUNDU:"Uključuješ se od sljedeće runde.", VEC_BACENO:"Već si bacio.", KRIVI_BROJ:"Odaberi točan broj karata.",
   NIJE_TVOJA_KARTA:"Ta karta više nije u tvojoj ruci.", NE_ZA_SEBE:"Ne možeš glasati za sebe.", VEC_DODANO:"Već si dodao odgovor u ovoj igri.",
   PREKRATKO:"Odgovor je prekratak.", PREDUGO:"Najviše 80 znakova.",
-  VEC_BILO:"Ta riječ je već bila. Smisli novu.", RIJEC_PRAZNA:"Upiši riječ.", RIJEC_PREDUGA:"Najviše 30 znakova.", NEMA_IGRE:"Ta igra ne postoji."
+  VEC_BILO:"Ta riječ (ili sinonim) je već bila. Smisli novu.", NEDOVOLJNO:"Ni zajedno ih nema iznad 60 % ekipe.", NISI_NA_REDU:"Nisi na redu.", NE_SMIJES_TU:"Tu kartu sad ne smiješ baciti.", ODLOZI_DVIJE:"Odaberi točno dvije karte.", TOCNO_TRI:"Bela u troje traži točno 3 igrača u sobi.", RIJEC_PRAZNA:"Upiši riječ.", RIJEC_PREDUGA:"Najviše 30 znakova.", NEMA_IGRE:"Ta igra ne postoji."
 };
 const ls = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
 
@@ -291,11 +343,13 @@ let wakeOn = ls.get("bf_wake") !== "0", wakeLock = null;
 let lifted = null, drag = null;                 // podignuta karta u lepezi
 let flip = { k: "", ids: new Set() };           // okrenute karte u glasanju, po rundi
 let tot = { k: "", v: 0 };                      // ukupno trajanje faze za traku timera
-const DUR = { playing: 60, voting: 30, mz_pisanje: 45, mz_otkrij: 8 };
+const DUR = { playing: 60, voting: 30, mz_pisanje: 45, mz_otkrij: 12, bl_zovi: 60, bl_odlozi: 60, bl_igra: 60, bl_rez: 25 };
 // Ekrani izvan sobe: "splash" (ulaz), "menu" (izbor igre), "rules" (pravila), "home" (upis imena i koda)
 let view = "splash";
 let bootWait = !!token;                          // ima token: čekaj get_state, da povratak u sobu ne ide kroz ulaz
 let game = "karte", joinCode = "";               // odabrana igra za novu sobu; kod upisan na izboru igre
+let blSel = [], blSeen = "";                     // bela: odabrane karte ili boja; zadnji nacrtani štih
+let mzPick = { k: "", ids: new Set() };          // riječi koje host spaja kao iste (Isti mozak)
 let mzDraft = "";                                // riječ koja se upravo tipka (Isti mozak)
 let ask18 = false;                               // je li otvoren prozor za potvrdu 18+
 const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -333,12 +387,13 @@ async function refresh(){
     if (d && d.error === "NEMA_IGRACA") { ls.del("bf_token"); token = null; S = null; render(); return; }
     offset = new Date(d.server_now).getTime() - Date.now();
     const prev = S; S = d;
-    if (!prev || prev.room.round !== S.room.round || prev.room.phase !== S.room.phase) { sel = []; voteSel = null; mzDraft = ""; }
+    if (!prev || prev.room.round !== S.room.round || prev.room.phase !== S.room.phase) { sel = []; voteSel = null; mzDraft = ""; blSel = []; }
     sel = sel.filter(id => S.me.hand.some(h => h.id === id));
     // stalni redoslijed ruke: karte koje već imaš ostaju na istom mjestu, nova karta ide na kraj
     const pos = new Map(handOrder.map((id, i) => [id, i]));
     S.me.hand.sort((x, y) => (pos.has(x.id) ? pos.get(x.id) : 1e9 + x.id) - (pos.has(y.id) ? pos.get(y.id) : 1e9 + y.id));
     handOrder = S.me.hand.map(h => h.id);
+    if (S.bela) blSel = blSel.filter(c => S.room.phase === "bl_zovi" || S.bela.hand.includes(c));
     ensureChannel(S.room.code);
     render();
   } catch(e){ /* mreža: probaj opet za 2 s */ }
@@ -391,28 +446,32 @@ const MENU_ICON = `<svg aria-hidden="true" width="24" height="20" viewBox="0 0 2
 
 // ---- Igre ----
 // Nova igra = novi unos ovdje (sličica je mreža 16 x 12, slova su boje iz PIX) + ekrani i pravila.
-const PIX = { c: "#7FF6FF", p: "#FF3FA4", y: "#FFCF3F", w: "#FFFDF8", k: "#0D0B14" };
+const PIX = { g: "#2FA35A", r: "#D3202B", c: "#7FF6FF", p: "#FF3FA4", y: "#FFCF3F", w: "#FFFDF8", k: "#0D0B14" };
 const GAMES = {
   karte: { name: "KARTE", min: 3, desc: "Popuni prazninu najgorim mogućim odgovorom. Ekipa glasa.", art: [
     "................","..cccccc........","..cccccc.wwwwww.","..cckkcc.wwwwww.","..ckcckc.wwppww.","..cccckc.wwppww.",
     "..ccckcc.wppppw.","..cccccc.wppppw.","..ccckcc.wwppww.","..cccccc.wwwwww.",".........wwwwww.","................"] },
   mozak: { name: "ISTI MOZAK", min: 2, desc: "Pišite riječi istovremeno dok ne napišete istu.", art: [
     "................","...pppp..cccc...","..ppppppcccccc..",".pppkpppcckcccc.",".ppkppppcccckcc.",".pppppkpckccccc.",
-    ".ppkppppcccckcc.","..pppkppcckccc..","...pppppccccc...",".....ppp.cc.....",".......yy.......","................"] }
+    ".ppkppppcccckcc.","..pppkppcckccc..","...pppppccccc...",".....ppp.cc.....",".......yy.......","................"] },
+  bela: { name: "BELA", min: 3, exact: true, desc: "Bela u troje: jedan zove, dvojica ga ruše. Do 501, 701 ili 1001.", art: [
+    "................",".......wwwwwww..",".wwwwwwwwwwwww..",".wwwwyrwwrrwrr..",".wwwyyrrwrrrrr..",".wwwyyrrwrrrrr..",
+    ".wwggggggwrrrw..",".wwggggggwwrww..",".wwwggggwwwwww..",".wwwwggwwwwwww..",".wwwwwwww.......","................"] }
 };
+const gpLabel = g => g.exact ? `${g.min} igrača` : `${g.min}+ igrača`;
 const gameOf = () => (S && S.room.game && GAMES[S.room.game]) ? S.room.game : "karte";
 function artHTML(id){
   return `<span class="art" aria-hidden="true"><svg viewBox="0 0 16 12" shape-rendering="crispEdges">${GAMES[id].art.map((r, y) => [...r].map((q, x) => PIX[q] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${PIX[q]}"/>` : "").join("")).join("")}</svg></span>`;
 }
 function gamesHTML(){
-  return `<div class="games">${Object.keys(GAMES).map(id => `<button class="game" data-game="${id}">${artHTML(id)}<span class="gn">${GAMES[id].name}</span><span class="gp">${GAMES[id].min}+ igrača</span></button>`).join("")}</div>`;
+  return `<div class="games">${Object.keys(GAMES).map(id => `<button class="game" data-game="${id}">${artHTML(id)}<span class="gn">${GAMES[id].name}</span><span class="gp">${gpLabel(GAMES[id])}</span></button>`).join("")}</div>`;
 }
 function bindGames(root, fn){ root.querySelectorAll("[data-game]").forEach(b => b.onclick = () => fn(b.dataset.game)); }
 
 // ---- Prikaz ----
 function render(){
   // server_now se mijenja svake 2 s; bez njega u ključu ekran se ne crta ispočetka bez potrebe (i ne prekida animacije)
-  const key = JSON.stringify([S ? { ...S, server_now: null } : null, sel, voteSel, wakeOn, view, bootWait && !!token]);
+  const key = JSON.stringify([S ? { ...S, server_now: null } : null, blSel, sel, voteSel, wakeOn, view, bootWait && !!token]);
   if (key === lastKey) return; lastKey = key;
   // Isti mozak: dok tipkaš, polje se ne crta ispočetka (inače bi se na mobitelu spustila tipkovnica)
   const mf = $("#mzform");
@@ -430,13 +489,15 @@ function render(){
   view = "menu";                                   // nakon izlaska iz sobe vraćamo se na izbornik, ne na ulaz
   const r = S.room, me = S.me;
   if (lifted !== null && !me.hand.some(h => h.id === lifted)) lifted = null;
-  const timed = r.ends_at && ["playing","voting","results","mz_pisanje","mz_otkrij"].includes(r.phase);
+  const timed = r.ends_at && ["playing","voting","results","mz_pisanje","mz_otkrij","bl_zovi","bl_odlozi","bl_igra","bl_rez"].includes(r.phase);
+  const blRun = gameOf() === "bela" && r.phase.startsWith("bl_");
   const s = timed ? secondsLeft() : null;
-  let h = `<div class="topbar ${timed && s !== null && s <= 10 && r.phase !== "mz_otkrij" ? "low" : ""}" id="topbar">${timed ? `<span class="tround"><small>RUNDA</small>${esc(r.round)}/${esc(r.max_rounds || MAX_ROUNDS)}</span>` : `<span class="tcode">${esc(r.code)}</span>`}${timed ? `<span class="tnum" id="timer">${fmtT(s)}</span>` : `<span class="tlogo">BEZ FILTERA</span>`}<button class="menubtn" id="menuBtn" aria-label="Izbornik" aria-haspopup="dialog">${MENU_ICON}</button>${timed ? `<div class="tstrip"><i id="tfill" style="width:${timerPct(s)}%"></i></div>` : `<div class="tspace"></div>`}</div>`;
+  let h = `<div class="topbar ${timed && s !== null && s <= 10 && r.phase !== "mz_otkrij" ? "low" : ""}" id="topbar">${blRun ? `<span class="tround"><small>DIJELJENJE</small>${esc(r.round)}</span>` : timed ? `<span class="tround"><small>RUNDA</small>${esc(r.round)}/${esc(r.max_rounds || MAX_ROUNDS)}</span>` : `<span class="tcode">${esc(r.code)}</span>`}${timed ? `<span class="tnum" id="timer">${fmtT(s)}</span>` : `<span class="tlogo">BEZ FILTERA</span>`}<button class="menubtn" id="menuBtn" aria-label="Izbornik" aria-haspopup="dialog">${MENU_ICON}</button>${timed ? `<div class="tstrip"><i id="tfill" style="width:${timerPct(s)}%"></i></div>` : `<div class="tspace"></div>`}</div>`;
   const handMode = r.phase === "playing" && !me.waiting && !me.submitted;
   const fit = !me.waiting && (r.phase === "voting" || r.phase === "results");
   if (r.phase === "lobby") h += lobbyHTML();
   else if (r.phase === "ended") h += gameOf() === "mozak" ? mzEndHTML() : endedHTML();
+  else if (blRun) h += belaHTML();
   else if (r.phase === "mz_pisanje") h += mzWriteHTML();
   else if (r.phase === "mz_otkrij") h += mzRevealHTML();
   else if (me.waiting) h += waitingHTML();
@@ -445,7 +506,7 @@ function render(){
   else if (r.phase === "results") h += resultsHTML();
   // licenca samo u predvorju i na kraju igre (tijekom igre je u ☰ → Pravila), da ne gura ekrane runde u skrolanje
   if (gameOf() === "karte" && (r.phase === "lobby" || r.phase === "ended")) h += `<div class="footer">${LICENCA}</div>`;
-  app.className = "app" + (handMode ? " handmode" : "") + (fit ? " fit" : "");
+  app.className = "app" + (handMode ? " handmode" : "") + (fit ? " fit" : "") + (blRun ? " bela" : "");
   app.innerHTML = h;
   bindGame();
   fitScreen();
@@ -545,16 +606,45 @@ const RULES_MOZAK = `<h2>KAKO SE IGRA</h2>
     <li>Igraju <b>2 ili više igrača</b>, svatko na svom mobitelu. Može i na daljinu.</li>
     <li>U prvoj rundi svatko upiše <b>bilo koju riječ</b>. Nitko ne vidi tuđu dok svi ne upišu.</li>
     <li>Kad se riječi otkriju, svi smišljaju <b>novu riječ koja povezuje prethodne</b>. Bez dogovaranja.</li>
-    <li>Pobjeđujete zajedno kad <b>više od pola ekipe</b> napiše istu riječ. Udvoje to znači oboje.</li>
+    <li>Pobjeđujete zajedno kad <b>više od 60 % ekipe</b> napiše istu riječ. Udvoje to znači oboje, od 4 igrača troje, od 5 četvero.</li>
     <li>Riječ koja je već bila <b>ne smije se ponoviti</b>.</li>
-    <li>Velika slova i kvačice nisu bitni. Ako ste napisali gotovo isto (npr. pas i psi), host može <b>priznati</b> pogodak.</li>
+    <li><b>Sinonimi vrijede kao ista riječ</b> (obitelj i familija, mob i mobitel). Velika slova i kvačice nisu bitni. Ako igra ne prepozna sinonim, host može <b>spojiti</b> riječi kad se otkriju.</li>
     <li>Imate <b>45 sekundi</b> po rundi i najviše <b>10 rundi</b>.</li>
   </ol>`;
-const rulesOf = id => id === "mozak" ? RULES_MOZAK : RULES_HTML;
+const RULES_BELA = `<h2>KAKO SE IGRA</h2>
+  <ol>
+    <li>Igraju <b>točno 3 igrača</b>, svatko na svom mobitelu. Igra se u smjeru suprotnom od kazaljke na satu.</li>
+    <li>Svatko dobije <b>6 karata</b>, a 4 idu u talon. Prvi iza djelitelja dobije još 2 i <b>mora zvati adut</b>.</li>
+    <li>Tko je zvao uzme talon i <b>odloži 2 karte</b>. One se broje njemu. Ostali dobiju još po 4, pa svi imaju po 10.</li>
+    <li><b>Zvao igra sam protiv druge dvojice.</b> On izlazi prvi.</li>
+    <li>Moraš <b>pratiti boju i ići preko</b> ako možeš. Ako nemaš boju, moraš rezati adutom, i to preko ako možeš. Što moraš, piše ti na gumbu: <b>Baci jaču</b> ili <b>Sijeci</b>.</li>
+    <li>Zadnji štih nosi <b>10</b>. Tko uzme svih 10 štihova, dobije još <b>90</b> (štihalja).</li>
+    <li>Karte se same slažu <b>po jačini</b>, s lijeva na desno. Kad se odabere adut, on ide na početak.</li>
+    <li>Tko ne odigra u <b>60 sekundi</b>, umjesto njega igra sustav.</li>
+  </ol>
+  <h2>VRIJEDNOST KARATA</h2>
+  <ul>
+    <li>U adutu: <b>dečko 20, devetka 14</b>, as 11, desetka 10, kralj 4, baba 3.</li>
+    <li>Ostalo: <b>as 11, desetka 10</b>, kralj 4, baba 3, dečko 2.</li>
+  </ul>
+  <h2>ZVANJA</h2>
+  <ul>
+    <li>Tri u nizu <b>20</b>, četiri <b>50</b>, pet i više <b>100</b>. Četiri iste <b>100</b>, devetke <b>150</b>, dečki <b>200</b>.</li>
+    <li>Igra ih <b>sama prijavi</b>. Vrijede samo strani koja ima najjače zvanje.</li>
+    <li><b>Bela</b> (baba i kralj u adutu) nosi <b>20</b> i vrijedi uvijek.</li>
+  </ul>
+  <h2>PAD I KRAJ</h2>
+  <ul>
+    <li>Tko je zvao mora imati <b>više od pola</b> svih bodova. Ako nema, <b>pada</b>: piše 0, a svaki protivnik piše sve.</li>
+    <li>Svatko piše svoje bodove. Igra se do <b>501, 701 ili 1001</b>, bira host. Kad netko dođe do toga, pobjeđuje tko ima najviše.</li>
+  </ul>
+  <p class="legal">Mađarice: crtež J. Neumayer, 19. stoljeće. Skenovi: Tomáš Drus.</p>`;
+const rulesOf = id => id === "mozak" ? RULES_MOZAK : id === "bela" ? RULES_BELA : RULES_HTML;
 function rulesHTML(){
   return `<div class="rules"><h1 class="glow">PRAVILA</h1>
   <h2 style="color:var(--pink)">KARTE</h2>${RULES_HTML}
   <h2 style="color:var(--pink);margin-top:44px">ISTI MOZAK</h2>${RULES_MOZAK}
+  <h2 style="color:var(--pink);margin-top:44px">BELA U TROJE</h2>${RULES_BELA}
   <button class="crtbtn" id="backBtn" style="margin-top:20px">&gt; NAZAD<span class="cursor">_</span></button></div>`;
 }
 
@@ -567,7 +657,7 @@ function homeHTML(){
   <button class="primary" id="joinBtn">Uđi u sobu</button>
   <button class="crtbtn" id="backBtn" style="margin-top:14px">&gt; SVE IGRE</button>`;
   const g = GAMES[game];
-  return `<div class="gamehead">${artHTML(game)}<h1 class="glow">${g.name}</h1><p>${g.desc}</p><div class="gp">${g.min}+ igrača</div></div>
+  return `<div class="gamehead">${artHTML(game)}<h1 class="glow">${g.name}</h1><p>${g.desc}</p><div class="gp">${gpLabel(g)}</div></div>
   ${name}<button class="primary" id="createBtn">Napravi sobu</button>
   <button class="crtbtn" id="backBtn" style="margin-top:14px">&gt; NAZAD</button>`;
 }
@@ -606,7 +696,7 @@ async function leaveRoom(){
 }
 
 function playersHTML(showDone){
-  return `<div class="players">${S.players.map(p => `<div class="prow ${p.present ? "" : "away"}"><span class="pn"><span class="nm1">${esc(p.name)}</span>${p.host ? '<span class="tag">host</span>' : ""}${p.waiting ? '<span class="tag">od sljedeće runde</span>' : ""}${!p.present ? '<span class="tag">nije tu</span>' : ""}</span><span class="pr">${showDone && p.done ? '<span class="ok">✓</span> ' : ""}${gameOf() === "karte" ? `<span class="sc">${esc(p.score)}</span>` : ""}</span></div>`).join("")}</div>`;
+  return `<div class="players">${S.players.map(p => `<div class="prow ${p.present ? "" : "away"}"><span class="pn"><span class="nm1">${esc(p.name)}</span>${p.host ? '<span class="tag">host</span>' : ""}${p.waiting ? '<span class="tag">od sljedeće runde</span>' : ""}${!p.present ? '<span class="tag">nije tu</span>' : ""}</span><span class="pr">${showDone && p.done ? '<span class="ok">✓</span> ' : ""}${gameOf() !== "mozak" ? `<span class="sc">${esc(p.score)}</span>` : ""}</span></div>`).join("")}</div>`;
 }
 
 function wakeToggleHTML(){
@@ -619,8 +709,9 @@ function lobbyHTML(){
   const karte = gameOf() === "karte", g = GAMES[gameOf()];
   return `<div class="codecard"><div class="lbl">Kod sobe</div><div class="bigcode">${esc(r.code)}</div><div class="lbl">Pokaži ekran ili pošalji poveznicu.</div></div>
   <button class="secondary" id="shareBtn" data-link="${esc(link)}">Kopiraj poveznicu</button>
-  <h2>IGRA</h2><div class="players"><div class="prow"><span class="pn">${g.name}</span><span class="pr tag">${g.min}+ igrača</span></div></div>
+  <h2>IGRA</h2><div class="players"><div class="prow"><span class="pn">${g.name}</span><span class="pr tag">${gpLabel(g)}</span></div></div>
   ${me.is_host ? `<button class="secondary" id="gameBtn">Promijeni igru</button>` : ""}
+  ${targetHTML()}
   <h2>IGRAČI (${S.players.length})</h2>${playersHTML(false)}
   ${!karte ? (me.is_host ? "" : `<div class="note">Čekamo da host krene.</div>`) : me.is_host ? `<h2>PAKETI</h2>
     <label class="toggle">Pristojno <input type="checkbox" checked disabled></label>
@@ -629,7 +720,7 @@ function lobbyHTML(){
   : `<div class="note">Paketi: Pristojno${r.include_18 ? " + 18+" : ""}${r.include_klasici ? " + Klasici" : ""}. Čekamo da host krene.</div>`}
   <h2>POSTAVKE</h2>${wakeToggleHTML()}
   ${!karte ? "" : me.can_add ? `<button class="secondary" id="addBtn">Dodaj svoj odgovor</button>` : `<div class="note">Tvoj odgovor je dodan ✓</div>`}
-  ${me.is_host ? `<div class="bar"><div class="inner"><button class="primary" id="startBtn" ${n < r.min_players ? "disabled" : ""}>${n < r.min_players ? `Fali još ${r.min_players - n} ${r.min_players - n === 1 ? "igrač" : "igrača"}` : "Kreni"}</button></div></div>` : ""}`;
+  ${me.is_host ? `<div class="bar"><div class="inner"><button class="primary" id="startBtn" ${n < r.min_players || (g.exact && n > g.min) ? "disabled" : ""}>${g.exact && n > g.min ? `Višak: ${n - g.min}. Igraju točno ${g.min}` : n < r.min_players ? `Fali još ${r.min_players - n} ${r.min_players - n === 1 ? "igrač" : "igrača"}` : "Kreni"}</button></div></div>` : ""}`;
 }
 
 // ---- Ruka (lepeza) ----
@@ -746,7 +837,7 @@ function endedHTML(){
   ${againHTML()}`;
 }
 function againHTML(){
-  return S.me.is_host ? `<button class="secondary" id="gameBtn">Druga igra</button><div class="bar"><div class="inner"><button class="primary" id="startBtn">Igraj opet</button></div></div>` : `<div class="note">Host može pokrenuti novu ili drugu igru.</div>`;
+  return S.me.is_host ? `<button class="secondary" id="gameBtn">Druga igra</button>${targetHTML()}<div class="bar"><div class="inner"><button class="primary" id="startBtn">Igraj opet</button></div></div>` : `<div class="note">Host može pokrenuti novu ili drugu igru.</div>`;
 }
 
 // ---- Isti mozak ----
@@ -756,11 +847,23 @@ function mzWait(){
   const left = S.players.filter(p => p.present && !p.done && p.id !== S.me.id).map(p => esc(p.name));
   return left.length ? "Još pišu: " + left.join(", ") : "";
 }
+// Sinonimi u istoj kartici: "obitelj / familija" (bez ponavljanja iste riječi)
+function mzSame(l){ const m = new Map(); l.forEach(w => { const k = w.word.toLowerCase(); if (!m.has(k)) m.set(k, w.word); }); return [...m.values()].map(esc).join(" / "); }
+function mzPicked(){ if (mzPick.k !== mzKey()) mzPick = { k: mzKey(), ids: new Set() }; return mzPick.ids; }
+function mzLast(){ const r = S.mozak.rounds; return r[r.length - 1] || { words: [] }; }
+// Koje bi riječi host priznao: kad su samo dvije različite, obje; inače one koje je dodirnuo
+function mzChoice(){
+  const w = mzLast().words, all = [...new Set(w.map(x => x.key))], keys = all.length === 2 ? all : [...mzPicked()];
+  return { all, keys, n: w.filter(x => keys.includes(x.key)).length };
+}
+function mzOkText(){ const c = mzChoice(); return c.all.length > 2 && c.keys.length < 2 ? "Spoji iste riječi" : c.n < S.mozak.need ? `Spojeno ${c.n}, treba ${S.mozak.need}` : "Priznaj kao isto"; }
+function mzOkReady(){ const c = mzChoice(); return c.keys.length > 1 && c.n >= S.mozak.need; }
 // Riječi jedne runde; iste se spajaju u jednu karticu, najčešća je označena ako ju je napisalo više ljudi
 function mzWordsHTML(rd, pop){
   const g = new Map();
   rd.words.forEach(w => { if (!g.has(w.key)) g.set(w.key, []); g.get(w.key).push(w); });
-  return `<div class="mzwords ${pop ? "pop" : ""}">${[...g.values()].sort((a, b) => b.length - a.length).map(l => `<div class="mzw ${l.length > 1 ? "hit" : ""}"><b>${esc(l[0].word)}</b><span class="by">${l.map(w => esc(w.player)).join(", ")}</span></div>`).join("")}</div>`;
+  const tap = pop && S.me.is_host && g.size > 2;
+  return `<div class="mzwords ${pop ? "pop" : ""}">${[...g.values()].sort((a, b) => b.length - a.length).map(l => `<div class="mzw ${l.length > 1 ? "hit" : ""} ${tap && mzPicked().has(l[0].key) ? "on" : ""}" ${tap ? `role="button" tabindex="0" data-mk="${esc(l[0].key)}" aria-pressed="${mzPicked().has(l[0].key)}"` : ""}><b>${mzSame(l)}</b><span class="by">${l.map(w => esc(w.player)).join(", ")}</span></div>`).join("")}</div>`;
 }
 function mzWriteHTML(){
   const rds = S.mozak.rounds, last = rds[rds.length - 1];
@@ -771,17 +874,25 @@ function mzWriteHTML(){
   <p class="mzstat" id="mzstat">${mzWait()}</p>${old.length ? `<p class="mzold">Već bilo: ${old.map(esc).join(", ")}</p>` : ""}`;
 }
 function mzRevealHTML(){
-  const rds = S.mozak.rounds, last = rds[rds.length - 1];
-  return `<p class="mzq">NISTE ISTI MOZAK. JOŠ.</p>${last ? mzWordsHTML(last, true) : ""}
-  <p class="mzstat">${S.room.round >= S.room.max_rounds ? "To je bila zadnja runda." : "Sad smislite riječ koja ih povezuje."}</p>
-  ${S.me.is_host ? `<button class="secondary mzhost" id="mzOk">Priznaj kao isto</button>` : ""}`;
+  const last = mzLast(), c = mzChoice(), cnt = {};
+  last.words.forEach(w => { cnt[w.key] = (cnt[w.key] || 0) + 1; });
+  const top = Math.max(0, ...Object.values(cnt)), many = last.words.length > 2;
+  return `<p class="mzq">NISTE ISTI MOZAK. JOŠ.</p>${mzWordsHTML(last, true)}
+  <p class="mzstat">${many ? `Istih: ${top} od ${last.words.length}, treba ${S.mozak.need}. ` : ""}${S.room.round >= S.room.max_rounds ? "To je bila zadnja runda." : "Sad smislite riječ koja ih povezuje."}</p>
+  ${S.me.is_host && c.all.length > 1 ? `${c.all.length > 2 ? `<p class="mzold">Neke su zapravo iste? Dodirni ih, pa ih spoji.</p>` : ""}<button class="secondary mzhost" id="mzOk" ${mzOkReady() ? "" : "disabled"}>${mzOkText()}</button>` : ""}`;
 }
 function mzEndHTML(){
   const m = S.mozak, n = m.rounds.length;
   const top = m.won ? `<div class="champ">${CROWN}<div class="nm mzwin">${esc(m.win_word)}</div><div class="pts">Isti mozak u ${n}. rundi!</div></div>`
     : `<div class="champ"><div class="nm">${m.won === false ? "NISTE SE NAŠLI" : "IGRA PREKINUTA"}</div>${m.won === false ? `<div class="pts">${n} rundi, nijedna ista riječ.</div>` : ""}</div>`;
-  return `${top}${n ? `<h2>VAŠ PUT</h2><ol class="mzpath">${m.rounds.map((r, i) => `<li><span class="rn">${r.round}</span><span>${r.words.map(w => `<span class="${m.won && i === n - 1 ? "hitw" : ""}">${esc(w.word)}</span>`).join(' <span class="plus">+</span> ')}</span></li>`).join("")}</ol>` : ""}
+  return `${top}${n ? `<h2>VAŠ PUT</h2><ol class="mzpath">${m.rounds.map((r, i) => `<li><span class="rn">${r.round}</span><span>${r.words.map(w => `<span class="${m.won && i === n - 1 && (w.word === m.win_word || r.words.filter(x => x.key === w.key).length > 1) ? "hitw" : ""}">${esc(w.word)}</span>`).join(' <span class="plus">+</span> ')}</span></li>`).join("")}</ol>` : ""}
   ${againHTML()}`;
+}
+// Ako prethodni zahtjev još traje, pričekaj ga umjesto da se slanje izgubi
+function mzSend(word, round, n = 0){
+  if (!S || S.room.phase !== "mz_pisanje" || S.room.round !== round || S.me.submitted) return;
+  if (busy && n < 50) { setTimeout(() => mzSend(word, round, n + 1), 100); return; }
+  act("mozak_word", { p_token: token, p_round: round, p_word: word });
 }
 function bindMozak(){
   const f = $("#mzform");
@@ -789,9 +900,221 @@ function bindMozak(){
     const inp = $("#mzin");
     inp.oninput = () => { mzDraft = inp.value; };
     inp.focus({ preventScroll: true });
-    f.onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) { toast(ERR.RIJEC_PRAZNA); return; } act("mozak_word", { p_token: token, p_round: S.room.round, p_word: inp.value }); };
+    f.onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) { toast(ERR.RIJEC_PRAZNA); return; } mzSend(inp.value, S.room.round); };
   }
-  $("#mzOk") && ($("#mzOk").onclick = () => act("mozak_accept", { p_token: token, p_round: S.room.round }));
+  const ok = $("#mzOk");
+  ok && (ok.onclick = () => act("mozak_accept2", { p_token: token, p_round: S.room.round, p_keys: mzChoice().keys }));
+  document.querySelectorAll("[data-mk]").forEach(el => {
+    el.onclick = () => {
+      const p = mzPicked(), k = el.dataset.mk; p.has(k) ? p.delete(k) : p.add(k);
+      el.classList.toggle("on", p.has(k)); el.setAttribute("aria-pressed", p.has(k));
+      ok.disabled = !mzOkReady(); ok.textContent = mzOkText();
+    };
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } };
+  });
+}
+// ---- Mađarice: vlastiti crtež u tradicionalnom uzorku (100 x 156) ----
+const BL_SUIT = { Z: "žir", L: "list", S: "srce", B: "bundeva" };
+const BL_RANK = ["VII", "VIII", "IX", "X", "DEČKO", "BABA", "KRALJ", "AS"];
+const blName = c => `${["sedmica", "osmica", "devetka", "desetka", "dečko", "baba", "kralj", "as"][+c[1]]} ${BL_SUIT[c[0]]}`;
+const BL_K = 'stroke="#2A1B14" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"';
+// znakovi boja, nacrtani oko (0,0), otprilike 20 x 24
+const BL_PIP = {
+  S: `<g ${BL_K}><path d="M0 11C-4 6-10 2-10-4C-10-9-3-11 0-6C3-11 10-9 10-4C10 2 4 6 0 11Z" fill="#D3202B"/><path d="M-7-5C-7-8-4-8.500-2.500-7" fill="none" stroke="#FF9C9C" stroke-width="1.600"/></g>`,
+  L: `<g ${BL_K}><path d="M0 12V7" stroke-width="2"/><path d="M0-12C4-9 3-7 7-8C6-4 11-3 8 0C11 4 6 7 0 8Z" fill="#1E7A3C"/><path d="M0-12C-4-9-3-7-7-8C-6-4-11-3-8 0C-11 4-6 7 0 8Z" fill="#F2C230"/><path d="M0-8V8M0-3L5-5M0 2L6 0M0-3L-5-5M0 2L-6 0" fill="none" stroke-width=".7"/></g>`,
+  Z: `<g ${BL_K}><path d="M-6.500 0C-7-7-3-11 0-13C3-11 7-7 6.500 0Z" fill="#F2C230"/><path d="M0-13C3-11 7-7 6.500 0H0Z" fill="#D3202B"/><path d="M-8 0C-8 7-4 9 0 9C4 9 8 7 8 0C4-2-4-2-8 0Z" fill="#1F6B3A"/><path d="M-6 3.500C-2 5 2 5 6 3.500M-4 6.500C-1 7.500 1 7.500 4 6.500" fill="none" stroke-width=".8"/><path d="M0 9V12" stroke-width="2"/></g>`,
+  B: `<g ${BL_K}><circle r="9.500" fill="#F2C230"/><path d="M-9.400 0H9.400A9.500 9.500 0 0 1 6 7.300H-6A9.500 9.500 0 0 1-9.400 0Z" fill="#1F7A3E"/><path d="M-9.500-1.500H9.500V1.500H-9.500Z" fill="#D3202B"/><path d="M0 4V8.500" stroke-width="2"/><circle cy="4" r="1.200" fill="#2A1B14"/><circle cy="-11" r="1.800" fill="#F2C230"/><path d="M-5-5C-3-7.500 0-7.500 1-7" fill="none" stroke="#FFF1B8" stroke-width="1.600"/></g>`
+};
+const blPip = (s, x, y, k = 1, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${BL_PIP[s]}</g>`;
+const blMirror = h => h + `<g transform="rotate(180 50 78)">${h}</g>`;
+// gornja polovica lika: o = boje i dodaci
+function blFigure(o){
+  const hair = o.hair || "#5A3218";
+  let h = `<g ${BL_K}>`;
+  if (o.horse) h += `<path d="M24 78C22 62 26 54 33 49L31 43L37 46C44 47 48 53 47 60L53 78Z" fill="${o.horse}"/><path d="M33 49C25 53 19 60 18 66C20 70 25 70 28 66L35 62" fill="${o.horse}"/><circle cx="30" cy="55" r="1.300" fill="#2A1B14"/><path d="M41 47C47 52 49 62 50 74" fill="none" stroke="#2A1B14" stroke-width="3"/><path d="M20 64L34 57M28 66L48 72" fill="none" stroke="#D3202B" stroke-width="1.600"/>`;
+  const x = o.horse ? 60 : 55;
+  h += `<g transform="translate(${x} 0)">`;
+  if (o.cape) h += `<path d="M-13 43C-24 52-25 66-24 78H24C25 66 24 52 13 43Z" fill="${o.cape}"/>`;
+  h += `<path d="M-13 44C-18 54-15 66-15 78H15C15 66 18 54 13 44C6 40-6 40-13 44Z" fill="${o.coat}"/>`;
+  h += `<path d="M-4 42L-5 78H5L4 42Z" fill="${o.vest}"/><path d="M0 48V78" stroke-dasharray=".1 5" stroke-width="2"/>`;
+  h += `<path d="M-13 45C-21 50-23 60-18 68L-9 66L-12 58L-8 50Z" fill="${o.sleeve}"/><path d="M13 45C21 50 23 60 18 68L9 66L12 58L8 50Z" fill="${o.sleeve}"/>`;
+  h += `<circle cx="-11" cy="67" r="3.200" fill="#F3C9A2"/><circle cx="11" cy="67" r="3.200" fill="#F3C9A2"/>`;
+  h += `<path d="M-15 73H15" stroke="${o.belt || "#6B3E1C"}" stroke-width="4"/><rect x="-3" y="70.500" width="6" height="5" fill="#F2C230"/>`;
+  h += `<path d="M-7 42C-4 46 4 46 7 42L4 38H-4Z" fill="${o.collar || "#FFF8E8"}"/>`;
+  h += `<path d="M-9 25C-11 34-9 38-7 40L7 40C9 38 11 34 9 25Z" fill="${hair}"/><path d="M-6.500 24C-7 34-4 39 0 39C4 39 7 34 6.500 24Z" fill="#F3C9A2"/>`;
+  if (o.beard) h += `<path d="M-6.500 31C-6 40-3 44 0 45C3 44 6 40 6.500 31C4 34 2 33 0 33C-2 33-4 34-6.500 31Z" fill="${hair}"/>`;
+  else h += `<path d="M-3.500 33.500C-1 32.300 1 32.300 3.500 33.500" fill="none" stroke="${hair}" stroke-width="1.800"/>`;
+  h += `<circle cx="-2.700" cy="28.500" r=".9" fill="#2A1B14" stroke="none"/><circle cx="2.700" cy="28.500" r=".9" fill="#2A1B14" stroke="none"/><path d="M0 29V31.500" stroke-width=".7"/><path d="M-1.500 35.600H1.500" stroke="#A33" stroke-width="1"/>`;
+  if (o.hat === "kruna") h += `<path d="M-9 25L-11 12L-5 18L0 9L5 18L11 12L9 25Z" fill="#F2C230"/><circle cy="20" r="1.800" fill="#D3202B"/><circle cx="-6" cy="21" r="1.200" fill="#2F6FB5"/><circle cx="6" cy="21" r="1.200" fill="#2F6FB5"/>`;
+  if (o.hat === "beretka") h += `<path d="M-13 23C-14 14-5 11 2 12C10 12 15 18 12 23C5 20-6 20-13 23Z" fill="${o.hatc}"/>`;
+  if (o.hat === "šešir") h += `<path d="M-15 25C-8 20 8 20 15 25C8 27-8 27-15 25Z" fill="${o.hatc}"/><path d="M-7 22C-7 12 7 12 7 22Z" fill="${o.hatc}"/>`;
+  if (o.hat === "kaciga") h += `<path d="M-9 27C-10 12 10 12 9 27L5 24H-5Z" fill="${o.hatc}"/><path d="M0 14V24" stroke="#F2C230" stroke-width="2"/>`;
+  if (o.hat === "kapa") h += `<path d="M-8 24C-9 14-2 9 6 11C4 14 9 18 8 24Z" fill="${o.hatc}"/><path d="M-9 24H9" stroke="#FFF8E8" stroke-width="3"/>`;
+  if (o.feather) h += `<path d="M7 19C13 14 19 14 22 7C24 16 16 22 7 21Z" fill="${o.feather}"/>`;
+  if (o.prop === "samostrel") h += `<g transform="rotate(-28 11 67)"><path d="M11 40V76" stroke="#8A5A2B" stroke-width="4"/><path d="M-1 48C5 40 17 40 23 48" fill="none" stroke="#2F6FB5" stroke-width="3"/><path d="M-1 48L11 58L23 48" fill="none" stroke-width=".8"/></g>`;
+  if (o.prop === "helebarda") h += `<path d="M20 78V18" stroke="#8A5A2B" stroke-width="2.600"/><path d="M20 10L23 20H17ZM20 22C28 20 29 32 20 32Z" fill="#C9D3DC"/>`;
+  if (o.prop === "štap") h += `<path d="M19 78V28C19 18 29 20 26 27" fill="none" stroke="#8A5A2B" stroke-width="2.600"/>`;
+  if (o.prop === "mač") h += `<path d="M18 74V26L20 20L22 26V74Z" fill="#C9D3DC"/><path d="M13 62H27" stroke="#F2C230" stroke-width="3"/>`;
+  if (o.prop === "rog") h += `<path d="M-14 62C-6 72 8 72 17 56L21 60C12 78-10 80-18 64Z" fill="#F0DDB0"/><path d="M17 56L21 60" stroke="#F2C230" stroke-width="3"/>`;
+  if (o.prop === "sokol") h += `<path d="M17 64C13 54 17 46 21 45C26 46 27 56 23 66Z" fill="#8A5A2B"/><path d="M21 45L26 48L22 50" fill="#F2C230"/><circle cx="20.500" cy="48" r=".8" fill="#2A1B14"/>`;
+  if (o.prop === "svitak") h += `<rect x="8" y="56" width="12" height="16" rx="2" fill="#FFF4D6"/><path d="M11 60H17M11 64H17M11 68H15" stroke-width=".8"/>`;
+  if (o.prop === "žezlo") h += `<path d="M16 72L23 34" stroke="#F2C230" stroke-width="3"/><circle cx="23.500" cy="31" r="3.500" fill="#F2C230"/><circle cx="23.500" cy="31" r="1.300" fill="#D3202B"/>`;
+  return h + `</g></g>`;
+}
+const BL_COURT = {
+  Z4: { coat: "#6A4A9C", vest: "#BFD3E6", sleeve: "#4C7FB8", hat: "kaciga", hatc: "#8FA9C2", feather: "#F2C230", prop: "helebarda" },
+  Z5: { coat: "#F2C230", vest: "#C0392B", sleeve: "#D3202B", hat: "beretka", hatc: "#C0392B", feather: "#2F6FB5", prop: "samostrel", beard: 1 },
+  L4: { coat: "#2F6FB5", vest: "#F2C230", sleeve: "#1E7A3C", hat: "kapa", hatc: "#2F6FB5", beard: 1, hair: "#7A6A5A", prop: "svitak", cape: "#7B2D26" },
+  L5: { coat: "#1E7A3C", vest: "#6FA84B", sleeve: "#1E7A3C", hat: "beretka", hatc: "#D98A1F", feather: "#D3202B", cape: "#D3202B", prop: "mač" },
+  S4: { coat: "#2F6FB5", vest: "#F0DDB0", sleeve: "#F0DDB0", hat: "kapa", hatc: "#C0392B", prop: "štap", beard: 1 },
+  S5: { coat: "#1E7A3C", vest: "#F2C230", sleeve: "#A8322A", hat: "šešir", hatc: "#A8322A", feather: "#F2C230", cape: "#A8322A", prop: "sokol", collar: "#FFF8E8" },
+  B4: { coat: "#A8322A", vest: "#2F6FB5", sleeve: "#5B7FB5", hat: "šešir", hatc: "#A8322A", feather: "#FFF8E8", beard: 1, hair: "#8A4A1E", prop: "mač" },
+  B5: { coat: "#2F6FB5", vest: "#F2C230", sleeve: "#F2C230", hat: "šešir", hatc: "#1E7A3C", feather: "#D3202B", prop: "rog" },
+  Z6: { coat: "#B3262E", vest: "#FFF8E8", sleeve: "#B3262E", cape: "#EDE6DA", horse: "#B8743A" },
+  L6: { coat: "#5C6FB5", vest: "#D98A1F", sleeve: "#B3262E", cape: "#B3262E", horse: "#EDE8E0", hair: "#A0601E" },
+  S6: { coat: "#5B2A6E", vest: "#F2C230", sleeve: "#5B2A6E", cape: "#B3262E", horse: "#F5F1EA" },
+  B6: { coat: "#1E6B4A", vest: "#6A4A9C", sleeve: "#1E6B4A", cape: "#B3262E", horse: "#A3502A", hair: "#C28A3A" }
+};
+["Z6", "L6", "S6", "B6"].forEach(k => Object.assign(BL_COURT[k], { hat: "kruna", beard: 1, prop: "žezlo" }));
+// asevi: četiri godišnja doba
+const BL_ASS = {
+  S: `<rect x="13" y="48" width="74" height="60" fill="#CFE8F5"/><path d="M13 86C30 72 45 82 60 74C70 70 80 74 87 78V108H13Z" fill="#7DBB57"/><circle cx="73" cy="60" r="6" fill="#F2C230"/><path d="M50 104V80M50 94L42 88M50 90L58 84M30 104V90M70 104V88" stroke="#1E7A3C" stroke-width="2" fill="none"/>` + [[50, 76, 1], [30, 87, .75], [70, 85, .75]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="4" ry="6" cy="-6" transform="rotate(${a})" fill="#E8567A"/>`).join("")}<circle r="3.500" fill="#F2C230"/></g>`).join(""),
+  B: `<rect x="13" y="48" width="74" height="60" fill="#BFE3F7"/><circle cx="50" cy="66" r="10" fill="#F2C230"/>${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => `<path d="M50 53V49" transform="rotate(${a} 50 66)" stroke="#E39A1C" stroke-width="2"/>`).join("")}<path d="M13 88H87V108H13Z" fill="#E8B83A"/>${[20, 30, 40, 50, 60, 70, 80].map(x => `<path d="M${x} 106V84" stroke="#A8701A" stroke-width="1.600"/><ellipse cx="${x}" cy="82" rx="2.600" ry="6" fill="#F6D25A"/>`).join("")}`,
+  L: `<rect x="13" y="48" width="74" height="60" fill="#F3DDB8"/><path d="M13 92C35 84 65 84 87 92V108H13Z" fill="#B7793A"/><path d="M22 54C40 48 60 58 80 52" fill="none" stroke="#6B3E1C" stroke-width="3"/><path d="M40 54C30 56 28 64 34 68C42 68 46 60 40 54ZM68 55C76 58 78 66 72 70C64 68 62 60 68 55Z" fill="#6FA84B"/>${[[46, 64], [53, 64], [60, 64], [49.500, 71], [56.500, 71], [53, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.300" fill="#6A3B8C"/>`).join("")}<path d="M36 90H70L66 106H40Z" fill="#8A5A2B"/><path d="M37 95H69M39 101H67" stroke="#F2C230" stroke-width="1.600"/>`,
+  Z: `<rect x="13" y="48" width="74" height="60" fill="#A9C3DD"/><path d="M13 90C30 80 50 88 87 82V108H13Z" fill="#FFFFFF"/><path d="M34 60L46 78H40L50 92H18L28 78H22Z" fill="#1F6B3A"/><path d="M34 60L39 67L34 66L29 67ZM28 78L34 75L40 78Z" fill="#FFF"/><path d="M32 92H36V98H32Z" fill="#6B3E1C"/><path d="M60 98C56 90 62 88 63 80C68 86 74 90 69 98Z" fill="#E8641C"/><path d="M63 98C61 94 65 92 65 88C68 92 70 95 67 98Z" fill="#F2C230"/><path d="M56 101L74 96M56 96L74 101" stroke="#6B3E1C" stroke-width="3"/>${[[20, 56], [55, 54], [66, 64], [78, 56], [48, 66], [80, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.500" fill="#FFF" stroke="none"/>`).join("")}`
+};
+// raspored znakova na brojevima, gornja polovica (donja je okrenuta)
+const BL_POS = { 0: [[50, 27], [27, 42], [73, 42], [27, 62]], 1: [[27, 24], [73, 24], [27, 47], [73, 47]], 2: [[27, 24], [73, 24], [27, 47], [73, 47], [50, 36]], 3: [[27, 22], [73, 22], [27, 42], [73, 42], [50, 60]] };
+function blCardSVG(c){
+  const s = c[0], r = +c[1];
+  const side = r > 3 ? `<text transform="translate(18 149) rotate(-90)" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" letter-spacing=".8" fill="#2A1B14">${BL_RANK[r]}</text>` : "";
+  const vis = r > 3 ? `<g transform="rotate(180 50 78)">${side}</g>${side}` : "";
+  let b = "";
+  if (r <= 3) {
+    const num = `<text x="6" y="20" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="17" fill="#2A1B14">${BL_RANK[r]}</text>`;
+    const p = BL_POS[r].map(([x, y]) => blPip(s, x + (r === 1 || r === 2 || r === 3 ? 0 : 0), y + 6, .92)).join("");
+    if (r === 0) b = [[50, 27], [27, 45], [73, 45]].map(([x, y]) => blPip(s, x, y, 1)).join("") + `<g transform="rotate(180 50 78)">${[[50, 27], [27, 45], [73, 45]].map(([x, y]) => blPip(s, x, y, 1)).join("")}</g>` + blPip(s, 50, 78, 1.150) + blMirror(num);
+    else if (r === 2) b = blMirror(BL_POS[1].map(([x, y]) => blPip(s, x, y + 12, .92)).join("") + num) + blPip(s, 50, 78, 1.150);
+    else if (r === 1) b = blMirror(BL_POS[1].map(([x, y]) => blPip(s, x, y + 12, .92)).join("") + num) + `<path d="M36 78H64" stroke="#8A5A2B" stroke-width="1.500"/><circle cx="50" cy="78" r="2.500" fill="#D3202B"/>`;
+    else b = blMirror(BL_POS[1].map(([x, y]) => blPip(s, x, y + 12, .92)).join("") + blPip(s, 50, 47, .92) + num) + `<path d="M36 78H64" stroke="#8A5A2B" stroke-width="1.500"/><circle cx="50" cy="78" r="2.500" fill="#D3202B"/>`;
+  } else if (r === 7) b = `<g ${BL_K}>${BL_ASS[s]}<rect x="13" y="48" width="74" height="60" fill="none" stroke-width="1.400"/></g>` + blMirror(blPip(s, 30, 27, 1.250, -20) + blPip(s, 72, 27, 1.250, 20)) + vis;
+  else {
+    const f = blFigure(BL_COURT[c]), pip = blPip(s, r === 4 ? 24 : 25, r === 4 ? 62 : 22, r === 6 ? 1 : 1);
+    b = `<clipPath id="h${c}"><rect x="0" y="0" width="100" height="78"/></clipPath>` + blMirror(`<g clip-path="url(#h${c})">${f}</g>` + (r === 6 ? blPip(s, 28, 24, 1.050) : pip)) + `<path d="M16 78H84" stroke="#2A1B14" stroke-width="1.200"/>` + vis;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 156"><rect x=".75" y=".75" width="98.500" height="154.500" rx="7" fill="#FCF7EA" stroke="#2A1B14" stroke-width="1.500"/><rect x="3.500" y="3.500" width="93" height="149" rx="5" fill="none" stroke="#2A1B14" stroke-width=".5"/>${b}</svg>`;
+}
+const BL_IMG = {};
+const blImg = c => BL_IMG[c] || (BL_IMG[c] = "data:image/svg+xml," + encodeURIComponent(blCardSVG(c)));
+// prave mađarice su u datoteci bela-karte.webp (8 x 4 karte); ako se ne učita, crta se zamjenski špil
+let blDeck = 0;                                  // 0 = nije traženo, 1 = učitava se ili radi, -1 = nema datoteke
+function blLoad(){ if (blDeck) return; blDeck = 1; const i = new Image(); i.onerror = () => { blDeck = -1; lastKey = ""; render(); }; i.src = "bela-karte.webp"; }
+function blCard(c, cls, alt){
+  if (blDeck < 0) return `<img class="mcx ${cls}" src="${blImg(c)}" alt="${esc(alt)}">`;
+  return `<span class="mc ${cls}" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'} style="background-position:${(c[1] * 100 / 7).toFixed(4)}% ${("ZLSB".indexOf(c[0]) * 100 / 3).toFixed(4)}%"></span>`;
+}
+const blPipSVG = (s, px) => `<svg aria-hidden="true" width="${px}" height="${px}" viewBox="-13 -14 26 28">${BL_PIP[s]}</svg>`;
+
+// ---- Bela ----
+const blSeat = n => S.bela.seats.find(x => x.seat === n);
+const blRotate = n => ((n - (S.bela.seat ?? 0)) + 3) % 3;          // 0 = ja, 1 = desno od mene (igra poslije), 2 = lijevo
+// ruka: adut prvi, zatim boje; unutar boje od najjače
+function blSort(cards, trump){
+  const suits = "ZSLB".split("").sort((a, b) => (b === trump) - (a === trump));
+  const o = c => (c[0] === trump ? [0, 1, 6, 4, 7, 2, 3, 5] : [0, 1, 2, 6, 3, 4, 5, 7])[+c[1]];
+  return [...cards].sort((a, b) => suits.indexOf(a[0]) - suits.indexOf(b[0]) || o(b) - o(a));
+}
+const blZvName = z => z.cards.length === 4 && z.cards.every(c => c[1] === z.cards[0][1]) ? `četiri ${["", "", "devetke", "desetke", "dečka", "babe", "kralja", "asa"][+z.cards[0][1]]}` : `${z.cards.length} u nizu`;
+// što pravila traže od tebe u ovom štihu (piše na gumbu i kad odabereš krivu kartu)
+function blHint(){
+  const b = S.bela, lead = b.trick[0] && b.trick[0][0], bacene = b.trick;
+  if (!lead) return "Ti izlaziš";
+  const ista = b.hand.filter(c => c[0] === lead), aduti = b.hand.filter(c => c[0] === b.trump), rezano = lead !== b.trump && bacene.some(c => c[0] === b.trump);
+  const jace = (karte, boja) => { const top = Math.max(-1, ...bacene.filter(c => c[0] === boja).map(blStr)); return karte.some(c => blStr(c) > top); };
+  if (ista.length) return !rezano && jace(ista, lead) ? `Baci jaču: ${BL_SUIT[lead]}` : `Prati boju: ${BL_SUIT[lead]}`;
+  if (aduti.length) return rezano && jace(aduti, b.trump) ? "Sijeci jačim adutom!" : "Sijeci!";
+  return "Baci bilo što";
+}
+const blStr = c => (c[0] === S.bela.trump ? [0, 1, 6, 4, 7, 2, 3, 5] : [0, 1, 2, 6, 3, 4, 5, 7])[+c[1]];
+function blPlayer(n, me){
+  const b = S.bela, p = blSeat(n), run = S.room.phase !== "bl_rez", on = run && S.room.phase !== "bl_stih" && b.turn === n;
+  const bits = [n === b.caller ? "<i>zove</i>" : n === b.dealer ? "djelitelj" : "", b.trump && S.room.phase !== "bl_odlozi" ? `štihovi: ${p.tricks}` : "", b.bela === n ? "<i>bela!</i>" : "", p.here ? "" : "nije tu"].filter(Boolean);
+  return `<div class="blp ${on ? "on" : ""} ${p.here ? "" : "off"} ${me ? "me" : ""}"><div class="r1"><span class="nm1">${esc(p.name)}${me ? " (ti)" : ""}</span><b>${esc(p.score)}</b></div><div class="r2">${bits.join(" · ")}</div></div>`;
+}
+function belaHTML(){
+  const b = S.bela, ph = S.room.phase, ja = b.seat !== null && b.seat !== undefined, t = blSeat(b.turn), zovi = blSeat(b.caller);
+  if (ph === "bl_rez") return belaResultHTML();
+  const others = [2, 1].map(k => ((b.seat ?? 0) + k) % 3);
+  const key = b.deal + ":" + b.trick_no + ":" + b.trick.length, fresh = key !== blSeen; blSeen = key;
+  let msg = "";
+  if (ph === "bl_zovi") msg = b.my_turn ? "Ti zoveš. Odaberi adut." : `${esc(t.name)} bira adut...`;
+  else if (ph === "bl_odlozi") msg = b.my_turn ? "Uzeo si talon. Odloži 2 karte." : `${esc(t.name)} odlaže 2 karte...`;
+  else if (!b.trick.length) msg = b.my_turn ? "Ti izlaziš." : `Izlazi ${esc(t.name)}.`;
+  const zv = b.trick_no <= 2 && b.zv.length ? `<div class="blzv">${b.zv.map(z => `${esc(blSeat(z.seat).name)}: ${blZvName(z)} (${z.v})`).join("<br>")}</div>` : b.my_zv.length ? `<div class="blzv">Tvoja zvanja:<br>${b.my_zv.map(z => `${blZvName(z)} (${z.v})`).join("<br>")}</div>` : "";
+  const table = `<div class="bltable ${ph === "bl_zovi" || ph === "bl_odlozi" ? "mini" : ""}" role="group" aria-label="Stol">${b.trick.map((c, i) => blCard(c, `tc p${blRotate(b.trick_seats[i])} ${b.winner === b.trick_seats[i] ? "w" : ""} ${fresh && i === b.trick.length - 1 ? "new" : ""}`, blName(c) + ", " + blSeat(b.trick_seats[i]).name)).join("")}
+    ${msg ? `<div class="blmsg">${msg}</div>` : ""}${b.trump ? `<div class="bladut">${blPipSVG(b.trump, 26)}<span>adut<br>${esc(zovi.name.slice(0, 10))}</span></div>` : ""}${zv}</div>`;
+  if (!ja) return `<div class="blopp">${blPlayer(0)}${blPlayer(1)}</div>${blPlayer(2, false)}${table}<div class="note">Gledaš partiju. Belu u troje igraju točno 3 igrača.</div>`;
+  const hand = blSort(b.hand, b.trump || (ph === "bl_zovi" && b.my_turn ? blSel[0] : null)), play = ph === "bl_igra" && b.my_turn, disc = ph === "bl_odlozi" && b.my_turn, many = hand.length > 5;
+  const cols = many ? Math.max(5, Math.ceil(hand.length / 2)) : Math.max(hand.length, 5);
+  const cards = `<div class="blhand" style="--n:${cols}">${hand.map(c => `<button class="blc ${blSel.includes(c) ? "sel" : ""}" data-bl="${c}" aria-label="${esc(blName(c))}" aria-pressed="${blSel.includes(c)}">${blCard(c, "", "")}</button>`).join("")}</div>`;
+  let act = "", info = "";
+  if (ph === "bl_zovi" && b.my_turn) act = `<div class="blsuits">${["Z", "L", "S", "B"].map(s => `<button data-suit="${s}" class="${blSel[0] === s ? "sel" : ""}" aria-pressed="${blSel[0] === s}">${blPipSVG(s, 34)}${BL_SUIT[s]}</button>`).join("")}</div><button class="primary blact" id="blGo" ${blSel.length ? "" : "disabled"}>${blSel.length ? "Zovi: " + BL_SUIT[blSel[0]] : "Odaberi adut"}</button>`;
+  else if (disc) act = `<button class="primary blact" id="blGo" ${blSel.length === 2 ? "" : "disabled"}>${blSel.length === 2 ? "Odloži" : `Odaberi 2 (${blSel.length}/2)`}</button>`;
+  else if (play) act = blSel.length ? `<button class="primary blact" id="blGo">Baci</button>` : `<button class="primary blact hint" id="blGo" disabled>${blHint()}</button>`;
+  else info = ph === "bl_igra" ? `Na redu: ${esc(t.name)}` : ph === "bl_stih" ? b.winner === b.seat ? "Štih je tvoj!" : `Štih nosi ${esc(t.name)}` : "";
+  return `<div class="blopp">${blPlayer(others[0])}${blPlayer(others[1])}</div>${table}${blPlayer(b.seat, true)}${cards}${act || `<p class="blinfo">${info}</p>`}`;
+}
+function belaResultHTML(){
+  const b = S.bela, r = b.result, name = n => esc(blSeat(n).name), rows = r.rows, row = (l, f, cl = "") => `<tr class="${cl}"><td>${l}</td>${rows.map(x => `<td>${f(x)}</td>`).join("")}</tr>`;
+  return `<div class="blres ${r.pass ? "" : "pad"}">${r.pass ? `${name(r.caller)} prolazi!` : `${name(r.caller)} pada!`}</div>
+  <p class="blinfo">${esc(r.mine)} od ${esc(r.total)}, trebalo je barem ${Math.floor(r.total / 2) + 1}.${r.capot ? " Štihalja (+90)!" : ""}</p>
+  <table class="bltab"><tr><th></th>${rows.map(x => `<th>${name(x.seat)}</th>`).join("")}</tr>
+  ${row("Štihovi", x => x.cards)}${rows.some(x => x.zv) ? row("Zvanja", x => x.zv || "–") : ""}${rows.some(x => x.bela) ? row("Bela", x => x.bela || "–") : ""}${row("Piše", x => `<b>+${x.write}</b>`)}${row("Ukupno", x => blSeat(x.seat).score, "sum")}</table>
+  ${S.me.is_host ? `<button class="primary" id="blNext">${Math.max(...b.seats.map(x => x.score)) >= b.target ? "Pokaži pobjednika" : "Dijeli dalje"}</button>` : `<div class="note">Host dijeli dalje, ili samo krene kad istekne vrijeme.</div>`}`;
+}
+// do koliko se igra: host bira u predvorju i na kraju partije, ostali vide
+function targetHTML(){
+  if (gameOf() !== "bela") return "";
+  const t = S.room.target || 1001;
+  return `<h2>DO KOLIKO SE IGRA</h2>${S.me.is_host ? `<div class="bltarget" role="group" aria-label="Do koliko bodova se igra">${[501, 701, 1001].map(n => `<button class="${n === t ? "sel" : ""}" data-target="${n}" aria-pressed="${n === t}">${n}</button>`).join("")}</div>` : `<div class="players"><div class="prow"><span class="pn">Do ${t} bodova</span><span class="pr tag">bira host</span></div></div>`}`;
+}
+function belaHistory(){
+  const b = S.bela;
+  return `<table class="bltab"><tr><th>#</th>${b.seats.map(x => `<th>${esc(x.name)}</th>`).join("")}</tr>${b.history.map((h, i) => `<tr><td>${i + 1}</td>${h.write.map((w, n) => `<td style="${n === h.caller ? `color:var(${h.pass ? "--cyan" : "--warn"})` : ""}">${w}</td>`).join("")}</tr>`).join("")}<tr class="sum"><td>Ukupno</td>${b.seats.map(x => `<td>${x.score}</td>`).join("")}</tr></table><p class="muted" style="font-size:15px">Plavo: zvao i prošao. Crveno: zvao i pao. Igra se do ${b.target}.</p>`;
+}
+// Kad se ruka presloži, karte kliznu na novo mjesto umjesto da samo preskoče
+let blPos = new Map();
+function blSlide(){
+  const now = new Map();
+  document.querySelectorAll(".blhand [data-bl]").forEach(el => {
+    const x = el.offsetLeft, y = el.offsetTop, old = blPos.get(el.dataset.bl); now.set(el.dataset.bl, [x, y]);
+    if (!REDUCED && old && el.animate && !el.classList.contains("sel") && (Math.abs(old[0] - x) > 2 || Math.abs(old[1] - y) > 2))
+      el.animate([{ transform: `translate(${old[0] - x}px,${old[1] - y}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.3,1)" });
+  });
+  blPos = now;
+}
+function bindBela(){
+  if (gameOf() === "bela") blLoad();
+  document.querySelectorAll("[data-target]").forEach(el => el.onclick = () => act("bela_target", { p_token: token, p_target: +el.dataset.target }));
+  if (!S.bela || !S.room.phase.startsWith("bl_")) return;
+  blSlide();
+  const b = S.bela, ph = S.room.phase, go = $("#blGo");
+  const send = () => {
+    if (ph === "bl_zovi") act("bela_call", { p_token: token, p_suit: blSel[0] }, () => { blSel = []; });
+    else if (ph === "bl_odlozi") act("bela_discard", { p_token: token, p_cards: blSel }, () => { blSel = []; });
+    else act("bela_play", { p_token: token, p_card: blSel[0] }, () => { blSel = []; });
+  };
+  go && (go.onclick = send);
+  $("#blNext") && ($("#blNext").onclick = () => act("bela_next", { p_token: token }));
+  document.querySelectorAll("[data-suit]").forEach(el => el.onclick = () => { blSel = [el.dataset.suit]; render(); });
+  document.querySelectorAll("[data-bl]").forEach(el => el.onclick = () => {
+    const c = el.dataset.bl;
+    if (ph === "bl_odlozi" && b.my_turn) { blSel = blSel.includes(c) ? blSel.filter(x => x !== c) : blSel.length < 2 ? [...blSel, c] : [blSel[1], c]; render(); return; }
+    if (ph !== "bl_igra" || !b.my_turn) return;
+    if (!b.legal.includes(c)) { toast(blHint().replace(/!$/, "") + "!"); return; }
+    if (blSel[0] === c) { send(); return; }                       // drugi dodir na istu kartu je baca
+    blSel = [c]; render();
+  });
 }
 // Host mijenja igru: ista soba, ista ekipa
 function openGames(){
@@ -817,6 +1140,7 @@ function bindGame(){
   bindFan();
   bindFlips();
   bindMozak();
+  bindBela();
   const b = id => document.getElementById(id);
   b("playBtn") && (b("playBtn").onclick = () => act("play_cards", { p_token: token, p_cards: sel }, () => { sel = []; lifted = null; }));
   b("voteBtn") && (b("voteBtn").onclick = () => voteSel && voteState().all && act("vote", { p_token: token, p_submission: voteSel }));
@@ -855,11 +1179,11 @@ function menuView(v){
   if (!S) { closeSheet(); return; }
   const back = `<button class="secondary" id="backM">Natrag</button>`;
   const bindSub = () => { $("#xBtn").onclick = closeSheet; $("#backM").onclick = () => menuView("main"); };
-  if (v === "score") { sheet(`${menuHead(gameOf() === "karte" ? "BODOVI" : "IGRAČI")}${playersHTML(false)}${back}`, bindSub); return; }
+  if (v === "score") { sheet(`${menuHead(gameOf() !== "mozak" ? "BODOVI" : "IGRAČI")}${gameOf() === "bela" && S.bela ? belaHistory() : playersHTML(false)}${back}`, bindSub); return; }
   if (v === "rules") { sheet(`${menuHead("PRAVILA")}<div class="rules">${rulesOf(gameOf())}</div>${gameOf() === "karte" ? `<p class="legal">${LICENCA}</p>` : ""}${back}`, bindSub); return; }
-  const karte = gameOf() === "karte", host = S.me.is_host, inGame = ["playing","voting","results","mz_pisanje","mz_otkrij"].includes(S.room.phase);
+  const karte = gameOf() === "karte", bodovi = gameOf() !== "mozak", host = S.me.is_host, inGame = ["playing","voting","results","mz_pisanje","mz_otkrij","bl_zovi","bl_odlozi","bl_igra","bl_stih","bl_rez"].includes(S.room.phase);
   sheet(`${menuHead(`${esc(S.me.name)} · ${esc(S.room.code)}`)}
-  <button class="secondary mitem nav" id="mScore">${karte ? "Bodovi" : "Igrači"}</button>
+  <button class="secondary mitem nav" id="mScore">${bodovi ? "Bodovi" : "Igrači"}</button>
   ${karte && S.me.can_add ? `<button class="secondary mitem nav" id="mAdd">Dodaj svoj odgovor</button>` : ""}
   <button class="secondary mitem nav" id="mRulesG">Pravila</button>
   <label class="toggle">Ekran uvijek upaljen <input type="checkbox" class="sw" id="wakeT" role="switch" ${wakeOn ? "checked" : ""}></label>
@@ -870,8 +1194,8 @@ function menuView(v){
     $("#mAdd") && ($("#mAdd").onclick = openAdd);
     $("#mRulesG").onclick = () => menuView("rules");
     $("#wakeT").onchange = toggleWake;
-    $("#endBtn") && ($("#endBtn").onclick = () => sheet(`<h3>ZAVRŠITI IGRU?</h3><p class="muted">${karte ? "Svima se prikazuje konačni poredak." : "Partija se prekida za sve."}</p><button class="primary" id="y">Da, završi</button><button class="secondary" id="n">Ne</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); act("end_game", { p_token: token }); }; }));
-    $("#leaveBtn").onclick = () => sheet(`<h3>IZAĆI IZ SOBE?</h3><p class="muted">${karte ? "Bodovi ti se gube. " : ""}Možeš ući ponovno s kodom.</p><button class="danger" id="y">Izađi</button><button class="secondary" id="n">Ostani</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); leaveRoom(); }; });
+    $("#endBtn") && ($("#endBtn").onclick = () => sheet(`<h3>ZAVRŠITI IGRU?</h3><p class="muted">${bodovi ? "Svima se prikazuje konačni poredak." : "Partija se prekida za sve."}</p><button class="primary" id="y">Da, završi</button><button class="secondary" id="n">Ne</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); act("end_game", { p_token: token }); }; }));
+    $("#leaveBtn").onclick = () => sheet(`<h3>IZAĆI IZ SOBE?</h3><p class="muted">${karte ? "Bodovi ti se gube. " : ""}${gameOf() === "bela" ? "Dok te nema, umjesto tebe igra sustav. Uđi pod istim imenom i dobit ćeš natrag svoje mjesto." : "Možeš ući ponovno s kodom."}</p><button class="danger" id="y">Izađi</button><button class="secondary" id="n">Ostani</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); leaveRoom(); }; });
   });
 }
 
