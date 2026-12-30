@@ -149,12 +149,21 @@ button:disabled{background:var(--off);border-color:var(--off);color:var(--offtex
 @keyframes blin{from{opacity:0;margin-top:26px}}
 .bladut{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);border-radius:6px;padding:3px 8px 3px 4px;font:700 13px/1.1 var(--sans);color:#F1EEFA}
 .blmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86%;text-align:center;font-weight:700;font-size:18px;line-height:1.4;color:#F1EEFA}
+.bllast{position:absolute;right:6px;bottom:6px;width:auto;min-height:32px;margin:0;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.45);box-shadow:none;color:#F1EEFA;font:700 13px/1.2 var(--sans)}
+.bllast::before{content:"";position:absolute;inset:-8px -6px -6px -8px}
+.bllast:active:not(:disabled){transform:none;box-shadow:none}
+.blls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 14px}
+.blls figure{margin:0;text-align:center;font-weight:700;font-size:15px;min-width:0}
+.blls .mc,.blls .mcx{border-radius:8px}
+.blls .w{outline:4px solid var(--yellow)}
+.blls figcaption{margin-top:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trese{overflow:clip}
 .blzv{position:absolute;right:8px;top:8px;max-width:62%;background:rgba(0,0,0,.6);border-radius:6px;padding:4px 8px;font:700 13px/1.35 var(--sans);color:var(--yellow);text-align:right}
 .blhand{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;justify-content:center;margin:8px auto 0;width:100%;max-width:calc(var(--n) * 84px)}
-.blc{min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:5px;line-height:0;width:100%;transition:transform .1s}
+.blc{overflow:hidden;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:5px;line-height:0;width:100%;transition:transform .1s}
 .blc:active:not(:disabled){transform:none;box-shadow:none}
 .mcx{display:block;width:100%}
-.mc{display:block;width:100%;aspect-ratio:240/387;background:url(bela-karte.webp) 0 0/800% 400% no-repeat;-webkit-user-drag:none}
+.mc{display:block;width:100%;aspect-ratio:240/387;background:url(bela-karte.webp?v=2) 0 0/800% 400% no-repeat;-webkit-user-drag:none}
 .blc.sel{transform:translateY(-7px);outline:4px solid var(--cyan)}
 .blc.sel:active:not(:disabled){transform:translateY(-7px)}
 .blsuits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -619,6 +628,7 @@ const RULES_BELA = `<h2>KAKO SE IGRA</h2>
     <li><b>Zvao igra sam protiv druge dvojice.</b> On izlazi prvi.</li>
     <li>Moraš <b>pratiti boju i ići preko</b> ako možeš. Ako nemaš boju, moraš rezati adutom, i to preko ako možeš. Što moraš, piše ti na gumbu: <b>Baci jaču</b> ili <b>Sijeci</b>.</li>
     <li>Zadnji štih nosi <b>10</b>. Tko uzme svih 10 štihova, dobije još <b>90</b> (štihalja).</li>
+    <li>Kad netko <b>siječe</b>, ekran se zatrese. Na stolu možeš pogledati <b>zadnji štih</b>.</li>
     <li>Karte se same slažu <b>po jačini</b>, s lijeva na desno. Kad se odabere adut, on ide na početak.</li>
     <li>Tko ne odigra u <b>60 sekundi</b>, umjesto njega igra sustav.</li>
   </ol>
@@ -718,7 +728,7 @@ function lobbyHTML(){
     <label class="toggle">18+ <input type="checkbox" id="p18" ${r.include_18 ? "checked" : ""}></label>
     <label class="toggle">Klasici <input type="checkbox" id="pkl" ${r.include_klasici ? "checked" : ""}></label>`
   : `<div class="note">Paketi: Pristojno${r.include_18 ? " + 18+" : ""}${r.include_klasici ? " + Klasici" : ""}. Čekamo da host krene.</div>`}
-  <h2>POSTAVKE</h2>${wakeToggleHTML()}
+  <h2>POSTAVKE</h2>${wakeToggleHTML()}${gameOf() === "bela" ? soundToggleHTML("sndL") : ""}
   ${!karte ? "" : me.can_add ? `<button class="secondary" id="addBtn">Dodaj svoj odgovor</button>` : `<div class="note">Tvoj odgovor je dodan ✓</div>`}
   ${me.is_host ? `<div class="bar"><div class="inner"><button class="primary" id="startBtn" ${n < r.min_players || (g.exact && n > g.min) ? "disabled" : ""}>${g.exact && n > g.min ? `Višak: ${n - g.min}. Igraju točno ${g.min}` : n < r.min_players ? `Fali još ${r.min_players - n} ${r.min_players - n === 1 ? "igrač" : "igrača"}` : "Kreni"}</button></div></div>` : ""}`;
 }
@@ -915,7 +925,7 @@ function bindMozak(){
 }
 // ---- Mađarice: vlastiti crtež u tradicionalnom uzorku (100 x 156) ----
 const BL_SUIT = { Z: "žir", L: "list", S: "srce", B: "bundeva" };
-const BL_RANK = ["VII", "VIII", "IX", "X", "DEČKO", "BABA", "KRALJ", "AS"];
+const BL_RANK = ["VII", "VIII", "IX", "X"];
 const blName = c => `${["sedmica", "osmica", "devetka", "desetka", "dečko", "baba", "kralj", "as"][+c[1]]} ${BL_SUIT[c[0]]}`;
 const BL_K = 'stroke="#2A1B14" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"';
 // znakovi boja, nacrtani oko (0,0), otprilike 20 x 24
@@ -987,8 +997,6 @@ const BL_ASS = {
 const BL_POS = { 0: [[50, 27], [27, 42], [73, 42], [27, 62]], 1: [[27, 24], [73, 24], [27, 47], [73, 47]], 2: [[27, 24], [73, 24], [27, 47], [73, 47], [50, 36]], 3: [[27, 22], [73, 22], [27, 42], [73, 42], [50, 60]] };
 function blCardSVG(c){
   const s = c[0], r = +c[1];
-  const side = r > 3 ? `<text transform="translate(18 149) rotate(-90)" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" letter-spacing=".8" fill="#2A1B14">${BL_RANK[r]}</text>` : "";
-  const vis = r > 3 ? `<g transform="rotate(180 50 78)">${side}</g>${side}` : "";
   let b = "";
   if (r <= 3) {
     const num = `<text x="6" y="20" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="17" fill="#2A1B14">${BL_RANK[r]}</text>`;
@@ -997,10 +1005,10 @@ function blCardSVG(c){
     else if (r === 2) b = blMirror(BL_POS[1].map(([x, y]) => blPip(s, x, y + 12, .92)).join("") + num) + blPip(s, 50, 78, 1.150);
     else if (r === 1) b = blMirror(BL_POS[1].map(([x, y]) => blPip(s, x, y + 12, .92)).join("") + num) + `<path d="M36 78H64" stroke="#8A5A2B" stroke-width="1.500"/><circle cx="50" cy="78" r="2.500" fill="#D3202B"/>`;
     else b = blMirror(BL_POS[1].map(([x, y]) => blPip(s, x, y + 12, .92)).join("") + blPip(s, 50, 47, .92) + num) + `<path d="M36 78H64" stroke="#8A5A2B" stroke-width="1.500"/><circle cx="50" cy="78" r="2.500" fill="#D3202B"/>`;
-  } else if (r === 7) b = `<g ${BL_K}>${BL_ASS[s]}<rect x="13" y="48" width="74" height="60" fill="none" stroke-width="1.400"/></g>` + blMirror(blPip(s, 30, 27, 1.250, -20) + blPip(s, 72, 27, 1.250, 20)) + vis;
+  } else if (r === 7) b = `<g ${BL_K}>${BL_ASS[s]}<rect x="13" y="48" width="74" height="60" fill="none" stroke-width="1.400"/></g>` + blMirror(blPip(s, 30, 27, 1.250, -20) + blPip(s, 72, 27, 1.250, 20));
   else {
     const f = blFigure(BL_COURT[c]), pip = blPip(s, r === 4 ? 24 : 25, r === 4 ? 62 : 22, r === 6 ? 1 : 1);
-    b = `<clipPath id="h${c}"><rect x="0" y="0" width="100" height="78"/></clipPath>` + blMirror(`<g clip-path="url(#h${c})">${f}</g>` + (r === 6 ? blPip(s, 28, 24, 1.050) : pip)) + `<path d="M16 78H84" stroke="#2A1B14" stroke-width="1.200"/>` + vis;
+    b = `<clipPath id="h${c}"><rect x="0" y="0" width="100" height="78"/></clipPath>` + blMirror(`<g clip-path="url(#h${c})">${f}</g>` + (r === 6 ? blPip(s, 28, 24, 1.050) : pip)) + `<path d="M16 78H84" stroke="#2A1B14" stroke-width="1.200"/>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 156"><rect x=".75" y=".75" width="98.500" height="154.500" rx="7" fill="#FCF7EA" stroke="#2A1B14" stroke-width="1.500"/><rect x="3.500" y="3.500" width="93" height="149" rx="5" fill="none" stroke="#2A1B14" stroke-width=".5"/>${b}</svg>`;
 }
@@ -1008,7 +1016,7 @@ const BL_IMG = {};
 const blImg = c => BL_IMG[c] || (BL_IMG[c] = "data:image/svg+xml," + encodeURIComponent(blCardSVG(c)));
 // prave mađarice su u datoteci bela-karte.webp (8 x 4 karte); ako se ne učita, crta se zamjenski špil
 let blDeck = 0;                                  // 0 = nije traženo, 1 = učitava se ili radi, -1 = nema datoteke
-function blLoad(){ if (blDeck) return; blDeck = 1; const i = new Image(); i.onerror = () => { blDeck = -1; lastKey = ""; render(); }; i.src = "bela-karte.webp"; }
+function blLoad(){ if (blDeck) return; blDeck = 1; const i = new Image(); i.onerror = () => { blDeck = -1; lastKey = ""; render(); }; i.src = "bela-karte.webp?v=2"; }
 function blCard(c, cls, alt){
   if (blDeck < 0) return `<img class="mcx ${cls}" src="${blImg(c)}" alt="${esc(alt)}">`;
   return `<span class="mc ${cls}" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'} style="background-position:${(c[1] * 100 / 7).toFixed(4)}% ${("ZLSB".indexOf(c[0]) * 100 / 3).toFixed(4)}%"></span>`;
@@ -1052,7 +1060,7 @@ function belaHTML(){
   else if (!b.trick.length) msg = b.my_turn ? "Ti izlaziš." : `Izlazi ${esc(t.name)}.`;
   const zv = b.trick_no <= 2 && b.zv.length ? `<div class="blzv">${b.zv.map(z => `${esc(blSeat(z.seat).name)}: ${blZvName(z)} (${z.v})`).join("<br>")}</div>` : b.my_zv.length ? `<div class="blzv">Tvoja zvanja:<br>${b.my_zv.map(z => `${blZvName(z)} (${z.v})`).join("<br>")}</div>` : "";
   const table = `<div class="bltable ${ph === "bl_zovi" || ph === "bl_odlozi" ? "mini" : ""}" role="group" aria-label="Stol">${b.trick.map((c, i) => blCard(c, `tc p${blRotate(b.trick_seats[i])} ${b.winner === b.trick_seats[i] ? "w" : ""} ${fresh && i === b.trick.length - 1 ? "new" : ""}`, blName(c) + ", " + blSeat(b.trick_seats[i]).name)).join("")}
-    ${msg ? `<div class="blmsg">${msg}</div>` : ""}${b.trump ? `<div class="bladut">${blPipSVG(b.trump, 26)}<span>adut<br>${esc(zovi.name.slice(0, 10))}</span></div>` : ""}${zv}</div>`;
+    ${msg ? `<div class="blmsg">${msg}</div>` : ""}${b.trump ? `<div class="bladut">${blPipSVG(b.trump, 26)}<span>adut<br>${esc(zovi.name.slice(0, 10))}</span></div>` : ""}${zv}${blHasLast() ? `<button class="bllast" id="blLast">Zadnji štih</button>` : ""}</div>`;
   if (!ja) return `<div class="blopp">${blPlayer(0)}${blPlayer(1)}</div>${blPlayer(2, false)}${table}<div class="note">Gledaš partiju. Belu u troje igraju točno 3 igrača.</div>`;
   const hand = blSort(b.hand, b.trump || (ph === "bl_zovi" && b.my_turn ? blSel[0] : null)), play = ph === "bl_igra" && b.my_turn, disc = ph === "bl_odlozi" && b.my_turn, many = hand.length > 5;
   const cols = many ? Math.max(5, Math.ceil(hand.length / 2)) : Math.max(hand.length, 5);
@@ -1082,6 +1090,49 @@ function belaHistory(){
   const b = S.bela;
   return `<table class="bltab"><tr><th>#</th>${b.seats.map(x => `<th>${esc(x.name)}</th>`).join("")}</tr>${b.history.map((h, i) => `<tr><td>${i + 1}</td>${h.write.map((w, n) => `<td style="${n === h.caller ? `color:var(${h.pass ? "--cyan" : "--warn"})` : ""}">${w}</td>`).join("")}</tr>`).join("")}<tr class="sum"><td>Ukupno</td>${b.seats.map(x => `<td>${x.score}</td>`).join("")}</tr></table><p class="muted" style="font-size:15px">Plavo: zvao i prošao. Crveno: zvao i pao. Igra se do ${b.target}.</p>`;
 }
+// ---- Bela: zvuk, drmanje kod sječenja, zadnji štih ----
+let sndOn = ls.get("bf_sound") !== "0", actx = null;
+// preglednik dopušta zvuk tek nakon prvog dodira
+document.addEventListener("pointerdown", () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== "running") actx.resume(); } catch(e){} }, { passive: true });
+function tone(f, at, len, type, vol, f2){
+  if (!sndOn || !actx || actx.state !== "running") return;
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len + .02);
+}
+const sndTurn = () => { tone(660, 0, .1, "square", .06); tone(990, .11, .16, "square", .06); };
+const sndCut = () => tone(150, 0, .28, "triangle", .5, 45);
+function toggleSound(){ sndOn = !sndOn; ls.set("bf_sound", sndOn ? "1" : "0"); if (sndOn) sndTurn(); }
+function soundToggleHTML(id){ return `<label class="toggle"><span>Zvuk u beli<span class="sub">Kad si na redu i kad netko siječe</span></span><input type="checkbox" class="sw" id="${id}" role="switch" ${sndOn ? "checked" : ""}></label>`; }
+
+function blShake(){
+  try { navigator.vibrate && navigator.vibrate(45); } catch(e){}
+  sndCut();
+  if (REDUCED) return;                             // tko je u mobitelu isključio animacije, dobije samo zvuk i vibraciju
+  const el = $("#app"), root = document.documentElement; if (!el.animate) return;
+  root.classList.add("trese");
+  const a = el.animate([[0, 0], [-6, 3], [6, -3], [-5, -2], [4, 2], [-2, 1], [0, 0]].map(([x, y]) => ({ transform: `translate(${x}px,${y}px)` })), { duration: 340, easing: "linear" });
+  a.onfinish = a.oncancel = () => root.classList.remove("trese");
+}
+let blFx = null, blLast = null;                    // zadnje viđeno stanje stola; zadnji cijeli štih
+function blEffects(){
+  const b = S.bela, ph = S.room.phase, sam = b.seat !== null && b.seat !== undefined;
+  const lead = b.trick[0] && b.trick[0][0], cuts = lead && lead !== b.trump ? b.trick.filter(c => c[0] === b.trump).length : 0;
+  const now = { room: S.room.code, k: b.deal + ":" + b.trick_no, cuts, turn: sam && b.my_turn };
+  if (b.trick.length === 3) blLast = { room: S.room.code, deal: b.deal, no: b.trick_no, cards: b.trick, seats: b.trick_seats, winner: b.winner };
+  const old = blFx && blFx.room === now.room ? blFx : null; blFx = now;
+  if (!old) return;                                // tek ušao ili osvježio stranicu: ništa se ne trese naknadno
+  if (cuts > (old.k === now.k ? old.cuts : 0)) blShake();
+  if (now.turn && !old.turn && ph !== "bl_rez") sndTurn();
+}
+const blHasLast = () => { const b = S.bela, l = blLast; return l && l.room === S.room.code && l.deal === b.deal && l.no < b.trick_no; };
+function openLast(){
+  if (!blHasLast()) return;
+  const l = blLast;
+  sheet(`${menuHead("ZADNJI ŠTIH")}<div class="blls">${l.cards.map((c, i) => `<figure>${blCard(c, l.seats[i] === l.winner ? "w" : "", blName(c))}<figcaption>${esc(blSeat(l.seats[i]).name)}</figcaption></figure>`).join("")}</div><p class="muted" style="text-align:center;margin:0">Nosi: <b style="color:var(--yellow)">${esc(blSeat(l.winner).name)}</b></p>`, () => { $("#xBtn").onclick = closeSheet; });
+}
+
 // Kad se ruka presloži, karte kliznu na novo mjesto umjesto da samo preskoče
 let blPos = new Map();
 function blSlide(){
@@ -1096,8 +1147,10 @@ function blSlide(){
 function bindBela(){
   if (gameOf() === "bela") blLoad();
   document.querySelectorAll("[data-target]").forEach(el => el.onclick = () => act("bela_target", { p_token: token, p_target: +el.dataset.target }));
+  if (gameOf() === "bela" && !S.room.phase.startsWith("bl_")) blFx = { room: S.room.code, k: "", cuts: 0, turn: false };   // da i prvi koji zove čuje znak
   if (!S.bela || !S.room.phase.startsWith("bl_")) return;
-  blSlide();
+  blSlide(); blEffects();
+  $("#blLast") && ($("#blLast").onclick = openLast);
   const b = S.bela, ph = S.room.phase, go = $("#blGo");
   const send = () => {
     if (ph === "bl_zovi") act("bela_call", { p_token: token, p_suit: blSel[0] }, () => { blSel = []; });
@@ -1111,7 +1164,7 @@ function bindBela(){
     const c = el.dataset.bl;
     if (ph === "bl_odlozi" && b.my_turn) { blSel = blSel.includes(c) ? blSel.filter(x => x !== c) : blSel.length < 2 ? [...blSel, c] : [blSel[1], c]; render(); return; }
     if (ph !== "bl_igra" || !b.my_turn) return;
-    if (!b.legal.includes(c)) { toast(blHint().replace(/!$/, "") + "!"); return; }
+    if (!b.legal.includes(c)) { toast("Ne može. " + blHint().replace(/!$/, "") + "!"); return; }
     if (blSel[0] === c) { send(); return; }                       // drugi dodir na istu kartu je baca
     blSel = [c]; render();
   });
@@ -1148,6 +1201,7 @@ function bindGame(){
   b("p18") && (b("p18").onchange = set18);
   b("pkl") && (b("pkl").onchange = () => act("set_packs", { p_token: token, p_18: b("p18").checked, p_klasici: b("pkl").checked }));
   b("wakeL") && (b("wakeL").onchange = toggleWake);
+  b("sndL") && (b("sndL").onchange = toggleSound);
   b("addBtn") && (b("addBtn").onclick = openAdd);
   b("gameBtn") && (b("gameBtn").onclick = openGames);
   b("menuBtn") && (b("menuBtn").onclick = openMenu);
@@ -1187,6 +1241,7 @@ function menuView(v){
   ${karte && S.me.can_add ? `<button class="secondary mitem nav" id="mAdd">Dodaj svoj odgovor</button>` : ""}
   <button class="secondary mitem nav" id="mRulesG">Pravila</button>
   <label class="toggle">Ekran uvijek upaljen <input type="checkbox" class="sw" id="wakeT" role="switch" ${wakeOn ? "checked" : ""}></label>
+  ${gameOf() === "bela" ? soundToggleHTML("sndT") : ""}
   ${host && inGame ? `<button class="secondary mitem" id="endBtn">Završi igru</button>` : ""}
   <button class="danger mitem" id="leaveBtn">Izađi iz sobe</button>`, () => {
     $("#xBtn").onclick = closeSheet;
@@ -1194,6 +1249,7 @@ function menuView(v){
     $("#mAdd") && ($("#mAdd").onclick = openAdd);
     $("#mRulesG").onclick = () => menuView("rules");
     $("#wakeT").onchange = toggleWake;
+    $("#sndT") && ($("#sndT").onchange = toggleSound);
     $("#endBtn") && ($("#endBtn").onclick = () => sheet(`<h3>ZAVRŠITI IGRU?</h3><p class="muted">${bodovi ? "Svima se prikazuje konačni poredak." : "Partija se prekida za sve."}</p><button class="primary" id="y">Da, završi</button><button class="secondary" id="n">Ne</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); act("end_game", { p_token: token }); }; }));
     $("#leaveBtn").onclick = () => sheet(`<h3>IZAĆI IZ SOBE?</h3><p class="muted">${karte ? "Bodovi ti se gube. " : ""}${gameOf() === "bela" ? "Dok te nema, umjesto tebe igra sustav. Uđi pod istim imenom i dobit ćeš natrag svoje mjesto." : "Možeš ući ponovno s kodom."}</p><button class="danger" id="y">Izađi</button><button class="secondary" id="n">Ostani</button>`, () => { $("#n").onclick = closeSheet; $("#y").onclick = () => { closeSheet(); leaveRoom(); }; });
   });
