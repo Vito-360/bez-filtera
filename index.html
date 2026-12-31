@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D0B14">
+<!-- ikona u kartici preglednika je ugrađena ovdje; ikona.png je za početni zaslon mobitela -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoklEQVR42mNkgIL6b///M9ARNHIxMjIwMDAwMQwwYKS3z9HBgIcAC7pAn6goTS0sev16cIXAqANYCCn49OkJCp+PT4aq6kejYNQBgz8XEErFlKofvCGAnp8pBbhCZvCGALqLP5lMQOHvfHAGhe+uYIKq/0zBaDYcorkAvcUCB55LKWr5jEbB0K0LcAH0fD9kQ4CR1L5hA4Hc0LA9emj1DUcBAGyGJ3xm/YQrAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACG0lEQVR42u3dsW3CQBSA4XcRlQs6uhQM4R0QM2SJiAWABRBLMEOUHRiCgs7dFbTODEY6xXf+vpo4ynN+PYqTnWKi42scA2bq3KU05fMfRsaSCQABgABAACAAEAAIAAQAAgABQGuSsz3YACAAEAAIAAQAAgABgABAACAAEAA0YVX6F1w2G1PmbYdhsAFAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAABAACAAGAACA8F6geOT+LXn+9/jSfhudjA+ArEAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgAwjvCorV3VJmPDQACAAGAAEAAIAAQAAgABAACAAFANHoWKOenuxLOJtkAIAAQAAgABAACAAGAAEAAIAAQAET1Z4FKnxXJ/bXo9X8f96LX3237svO/f9sAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAGAAEAAIAAQAAgABAACAAFAtPtcoMMwzOsv3t/c9Zrulw0AAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgAAQAAgABADhuUC8b7ftDcEGAAGAAEAAIAAQAAgABAACAAGAAOA/pKk/cHyN45IGdKr8nWKnn69F/UOfu5RsABAACAAEAAIAAYAAQAAgAARgBAgAAAAAAAAAAAAAKvYHassoqItbnSwAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="ikona.png">
 <title>Bez filtera</title>
 <link rel="preload" as="image" href="ormaric.webp" media="(max-aspect-ratio:3/4)"><link rel="preload" as="image" href="ormaric-siroko.webp" media="(min-aspect-ratio:3/4)">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -534,7 +538,7 @@ const ERR = {
   VEC_BILO:"Ta riječ (ili sinonim) je već bila. Smisli novu.", NEDOVOLJNO:"Ni zajedno ih nema iznad 60 % ekipe.", NISI_NA_REDU:"Nisi na redu.", NE_SMIJES_TU:"Tu kartu sad ne smiješ baciti.", ODLOZI_DVIJE:"Odaberi točno dvije karte.", TOCNO_TRI:"Bela u troje traži točno 3 igrača u sobi.", RIJEC_PRAZNA:"Upiši riječ.", RIJEC_PREDUGA:"Najviše 30 znakova.", NEMA_IGRE:"Ta igra još nije uključena.",
   PREVISE_IGRACA:"Previše igrača za ovu igru.", SAMO_GLEDAS:"Gledaš partiju. Uključuješ se u sljedećoj.", ZATVARAS_PUT:"Ne smiješ potpuno zatvoriti put.", ZID_SMETA:"Tu već stoji zid.", NEMAS_ZIDOVA:"Nemaš više zidova.",
   MORAS_PRATITI:"Moraš pratiti, dizati ili odustati.", KRIVI_ULOG:"Taj ulog nije dopušten.", CEKAMO_ODLUKU:"Čekamo da se netko odluči uzima li još čipova.",
-  SAMO_SLOVA:"Jedna riječ, barem 3 slova.", KRIVI_POCETAK:"Riječ mora počinjati zadnjim dvama slovima.", VEC_BILO_K:"Ta riječ je već bila.", PRVA_TESKA:"Na tu riječ gotovo nitko ne može nastaviti. Počni drugom.", KALADONT_KASNIJE:"Kaladont možeš reći samo nakon riječi na KA.",
+  SAMO_SLOVA:"Jedna riječ, barem 3 slova.", KRIVI_POCETAK:"Riječ mora počinjati zadnjim dvama slovima.", VEC_BILO_K:"Ta riječ je već bila.", PRVA_TESKA:"Na tu riječ gotovo nitko ne može nastaviti. Počni drugom.", KALADONT_KASNIJE:"Kaladont ne treba pisati. Tko napiše riječ na KA, odmah gubi život.",
   PREVELIK_CRTEZ:"Crtež je prevelik.", NE_MOZE:"To sad ne može."
 };
 const ls = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
@@ -678,7 +682,7 @@ const GAMES = {
     "................",".....cccccc.....","...ccggccccc....","...cggggcgcc....","..cgggggcggcc...","..ccgggccgggc...","..cccgcccgggc...","..cccggcccgcc...","...ccggcccgc....","...cccgccccc....",".....cccccc.....","................"] },
   wallz: { name: "WALLZ", min: 2, max: 2, desc: "Dovedi lopticu na drugu stranu, a protivniku postavi zidove.", art: [
     "................","..ss.ss.ss.ss...","..ss.ss.pp.ss...","........pp......","..ss.yyyyy.ss...","..ss.ss.ss.ss...",".....y..........","..ss.y..ss.ss...","..ss.y..ss.ss...",".....y..........","..ss.cc.ss.ss...","..ss.cc.ss.ss..."] },
-  kaladont: { name: "KALADONT", min: 2, max: 8, desc: "Riječ na zadnja dva slova prethodne. 30 sekundi i tri života.", art: [
+  kaladont: { name: "KALADONT", min: 2, max: 8, desc: "Riječ na zadnja dva slova prethodne. Tko napiše riječ na KA, gubi život.", art: [
     "................",".wwwwwwwwwwwwww.",".wkwkwwkwwwwwww.",".wkkwwkwkwwwwww.",".wkwkwkkkwppwpw.",".wkwkwkwkwpwpww.",".wwwwwwwwwwwwww.","...ww...........","..ww..yy.yy.yy..","......yy.yy.yy..","................","................"] },
   nabroji: { name: "NABROJI 3", min: 2, max: 10, desc: "Tri stvari na zadanu temu u 5 sekundi. Naglas, a ekipa priznaje.", art: [
     "................","...yyyyy...ww...","..yy...yy.wwww..","......yy.wwkwww.","....yyy..wwkwww.","......yy.wwkkww.","..yy...yywwwwww.","...yyyyy..wwww..","...........ww...","..pp..pp..pp....","..pp..pp..pp....","................"] },
@@ -1040,9 +1044,9 @@ const RULES_NOVE = {
   kaladont: `<h2>KAKO SE IGRA</h2>
   <ol>
     <li>Igra se u <b>2 do 8 igrača</b>. Svaka riječ mora početi <b>zadnjim dvama slovima</b> prethodne. Lj, nj i dž broje se kao dva slova.</li>
-    <li>Imaš <b>30 sekundi</b> i <b>3 života</b>. Život gubiš kad istekne vrijeme ili stisneš <b>Ne znam</b>.</li>
+    <li>Imaš <b>30 sekundi</b> i <b>3 života</b>. Život gubiš i kad istekne vrijeme ili stisneš <b>Ne znam</b>.</li>
     <li><b>Riječi se ne ponavljaju</b>, a imena ne vrijede. Kvačice nisu bitne.</li>
-    <li>Nakon riječi na <b>KA</b> možeš reći <b>KALADONT</b>. Život gubi onaj tko ti ju je namjestio.</li>
+    <li>Tko napiše riječ koja završava na <b>KA</b>, to je <b>KALADONT</b> i odmah gubi život.</li>
     <li>Ako riječi nema u rječniku, igra pita jesi li mislio nešto drugo. Možeš je i poslati, pa <b>ekipa odlučuje</b>.</li>
     <li>Pobjeđuje tko zadnji ostane s barem jednim životom.</li>
   </ol>
@@ -2109,7 +2113,8 @@ IG.drzava = {
 // =====================================================================
 const KL_SRCE = [".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."], KL_PRAZNO = KL_SRCE.map(r => r.replace(/[rw]/g, "s"));
 let klPise = "", klPitaj = null;                           // što se tipka; pitanje "Jesi li mislio…?"
-const klNast = n => POD ? (POD.po.get(n.slice(-2)) || []).length : 99;
+const klKa = n => n.endsWith("ka");                          // riječ na KA odmah odnosi život
+const klNast = n => POD ? (POD.po.get(n.slice(-2)) || []).filter(x => !klKa(x)).length : 99;
 function klSalji(w, znana){ const n = igNorm(w); klPitaj = null; const po = igra().potez; igSigurno({ a: "rijec", w, znana, nast: klNast(n) }, () => igTraje() && S.room.phase === "ig_rijec" && igra().potez === po, () => { klPise = ""; }); }
 function klProbaj(){
   const g = igra(), w = klPise.trim().toLowerCase(), n = igNorm(w);
@@ -2117,8 +2122,10 @@ function klProbaj(){
   if (!/^[a-zčćžšđ]+$/.test(w) || n.length < 3) { toast(ERR.SAMO_SLOVA); return; }
   if (g.zs && n.slice(0, 2) !== g.zs) { toast(`Mora počinjati na "${g.zs.toUpperCase()}".`); return; }
   if (g.bilo.includes(n)) { toast(ERR.VEC_BILO_K); return; }
-  if (n === "kaladont" || !POD || POD.rj.has(n)) { klSalji(n === "kaladont" ? "kaladont" : POD ? POD.rj.get(n) : w, !!POD || n === "kaladont"); return; }
+  if (n === "kaladont") { toast(ERR.KALADONT_KASNIJE); return; }
+  if (!POD || POD.rj.has(n)) { klSalji(POD ? POD.rj.get(n) : w, !!POD); return; }
   if (POD.ime.has(n)) { toast("Imena ne vrijede."); return; }
+  if (klKa(n)) { klSalji(w, false); return; }
   const sl = n.length >= 4 ? (POD.po.get(n.slice(0, 2)) || []).filter(x => !g.bilo.includes(x) && igLev(x, n) === 1).sort((a, b) => b.length - a.length).slice(0, 3) : [];
   klPitaj = { w, sl: sl.map(x => POD.rj.get(x)) }; IG.kaladont.patch();
 }
@@ -2130,12 +2137,12 @@ IG.kaladont = {
   rijec(){ const w = igra().zadnja; return w ? `<div class="klr">${esc(w.slice(0, -2))}<u>${esc(w.slice(-2))}</u></div>` : `<div class="igbig">NOVI LANAC</div>`; },
   html(){
     const g = igra(), f = S.room.phase, r = this.rijec() + this.lanac();
-    if (f === "ig_info") { const i = g.info, n = igE(i.s), sto = i.zasto === "kaladont" ? `<div class="igbig y">KALADONT!</div><p class="igsub">${n} namješta riječ na KA i gubi život.</p>` : `<div class="igbig r">${esc(igIme(i.s))} gubi život</div><p class="igsub">${i.zasto === "vrijeme" ? "Vrijeme je isteklo." : "Ne zna dalje."}</p>`;
-      let h = ""; if (i.zasto !== "kaladont" && i.zs && POD) { const m = (POD.po.get(i.zs) || []).filter(x => !g.bilo.includes(x) && x.length < 10); h = m.length ? `<div class="note">Moglo je: <b style="color:var(--yellow)">${esc(POD.rj.get(m[(g.potez * 7919) % m.length]))}</b></div>` : `<div class="note">Na „${esc(i.zs.toUpperCase())}” stvarno ne ide ništa.</div>`; }
+    if (f === "ig_info") { const i = g.info, n = igE(i.s), sto = i.zasto === "kaladont" ? `${this.rijec()}<div class="igbig y">KALADONT!</div><p class="igsub">${n} piše riječ na KA i gubi život.</p>` : `<div class="igbig r">${esc(igIme(i.s))} gubi život</div><p class="igsub">${i.zasto === "vrijeme" ? "Vrijeme je isteklo." : "Ne zna dalje."}</p>`;
+      let h = ""; if (i.zasto !== "kaladont" && i.zs && POD) { const sve = (POD.po.get(i.zs) || []).filter(x => !g.bilo.includes(x)), bez = sve.filter(x => !klKa(x)), kr = bez.filter(x => x.length < 10), m = kr.length ? kr : bez; h = m.length ? `<div class="note">Moglo je: <b style="color:var(--yellow)">${esc(POD.rj.get(m[(g.potez * 7919) % m.length]))}</b></div>` : `<div class="note">Na „${esc(i.zs.toUpperCase())}” ${sve.length ? "idu samo riječi na KA" : "stvarno ne ide ništa"}.</div>`; }
       return `${this.srca()}${sto}${h}${i.z <= 0 ? `<p class="igsub">${n} ispada.</p>` : ""}`; }
     if (f === "ig_glas") { const v = g.glas.g, ja = v[g.ja]; return `${this.srca()}<div class="klr">${esc(g.glas.w)}</div><p class="igsub">${g.moj ? "Nema je u rječniku. Ekipa odlučuje." : `Piše ${igE(g.red)}, ali nema je u rječniku. Priznaješ li je?`}</p><div class="tocke">${g.seats.map((p, i) => i === g.red || !p.tu ? "" : `<i class="${v[i] === true ? "da" : v[i] === false ? "ne" : ""}"></i>`).join("")}</div>${g.moj || igGleda() || ja !== undefined ? "" : `<div class="igdva"><button class="secondary" data-glas="0">Ne priznajem</button><button class="primary" data-glas="1">Priznajem</button></div>`}`; }
     if (!g.moj) return `${this.srca()}${r}<p class="igsub">Na redu je ${igE(g.red)}${g.zs ? `, traži riječ na <b style="color:var(--yellow)">${esc(g.zs.toUpperCase())}</b>` : ", smišlja prvu riječ"}.</p>`;
-    return `<div id="klS">${this.srca()}</div>${r}<p class="igsub" style="margin-bottom:4px">${g.odbijena ? `„${esc(g.odbijena)}” nije prošla. ` : ""}${g.zs ? `Tvoja riječ na <b style="color:var(--yellow)">${esc(g.zs.toUpperCase())}</b>${g.zs === "ka" ? ". Možeš i KALADONT!" : ""}` : "Počni bilo kojom riječi."}</p><div id="klP"></div><form class="igform" id="klF"><input id="klI" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Tvoja riječ" placeholder="${g.zs ? esc(g.zs) + "…" : "Tvoja riječ"}"><div class="igdva"><button type="button" class="secondary" id="klN">Ne znam</button><button class="primary">Pošalji</button></div></form>`;
+    return `<div id="klS">${this.srca()}</div>${r}<p class="igsub" style="margin-bottom:4px">${g.odbijena ? `„${esc(g.odbijena)}” nije prošla. ` : ""}${g.zs ? `Tvoja riječ na <b style="color:var(--yellow)">${esc(g.zs.toUpperCase())}</b>` : "Počni bilo kojom riječi, samo ne na KA."}</p><div id="klP"></div><form class="igform" id="klF"><input id="klI" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Tvoja riječ" placeholder="${g.zs ? esc(g.zs) + "…" : "Tvoja riječ"}"><div class="igdva"><button type="button" class="secondary" id="klN">Ne znam</button><button class="primary">Pošalji</button></div></form>`;
   },
   bind(){
     podaci().then(() => { if (igTraje() && S.room.phase === "ig_info") { lastKey = ""; igKey = ""; } });
