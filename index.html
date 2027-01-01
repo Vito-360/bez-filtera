@@ -529,7 +529,7 @@ const SUPABASE_KEY = "sb_publishable_4eocLcYh6eKvRrGqTChA1Q_aw6XztH_";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const ERR = {
-  NEMA_SOBE:"Soba s tim kodom ne postoji.", NEMA_IGRACA:"Više nisi u sobi.", IME_ZAUZETO:"To ime je već u sobi. Uzmi drugo.",
+  NEMA_SOBE:"Soba s tim kodom ne postoji.", NEMA_IGRACA:"Više nisi u sobi.", IME_ZAUZETO:"To ime je već u sobi. Uzmi drugo.", IME_AKTIVNO:"Taj igrač je upravo u igri. Ako si to ti, zatvori igru na drugom mjestu i pokušaj za 15 sekundi.",
   IME_PRAZNO:"Upiši ime.", SOBA_PUNA:"Soba je puna (20 igrača).", PREMALO_IGRACA:"Premalo igrača za ovu igru.",
   SAMO_HOST:"To može samo host.", IGRA_TRAJE:"Igra je već u tijeku.", NIJE_VRIJEME:"Prekasno, runda je otišla dalje.",
   CEKAS_RUNDU:"Uključuješ se od sljedeće runde.", VEC_BACENO:"Već si bacio.", KRIVI_BROJ:"Odaberi točan broj karata.",
@@ -599,7 +599,7 @@ async function refresh(){
   if (!token) { S = null; render(); return; }
   try {
     const d = await call3("get_state3", { p_token: token });
-    if (d && d.error === "NEMA_IGRACA") { ls.del("bf_token"); token = null; S = null; render(); return; }
+    if (d && d.error === "NEMA_IGRACA") { if (S) toast(ERR.NEMA_IGRACA); ls.del("bf_token"); token = null; S = null; render(); return; }
     if (S && d.server_now < S.server_now) return;       // stariji odgovor koji je zakasnio
     offset = new Date(d.server_now).getTime() - Date.now();
     const prev = S; S = d;
@@ -1101,8 +1101,27 @@ function bindHome(){
   const nm = () => { const v = $("#name").value.trim(); if (!v) { toast(ERR.IME_PRAZNO); return null; } ls.set("bf_name", v); return v; };
   const done = d => { token = d.token; joinCode = ""; ls.set("bf_token", token); history.replaceState(null, "", location.pathname); };
   $("#createBtn") && ($("#createBtn").onclick = () => { const n = nm(); if (n) act("create_room3", { p_name: n, p_game: game }, done); });
-  $("#joinBtn") && ($("#joinBtn").onclick = () => { const n = nm(); const c = $("#code").value.trim().toUpperCase(); if (!n) return; if (c.length !== 4) { toast("Kod ima 4 slova."); return; } act("join_room", { p_code: c, p_name: n }, done); });
+  $("#joinBtn") && ($("#joinBtn").onclick = () => { const n = nm(); const c = $("#code").value.trim().toUpperCase(); if (!n) return; if (c.length !== 4) { toast("Kod ima 4 slova."); return; } udji(c, n, done); });
   $("#backBtn").onclick = () => { joinCode = ""; history.replaceState(null, "", location.pathname); go("menu"); };
+}
+
+// Ulaz u sobu. Ako je ime već u sobi, pitaj je li to isti igrač (ispao je, otvorio je drugi preglednik) i vrati mu mjesto.
+async function udji(c, n, done){
+  if (busy) return; busy = true;
+  try { done(await call("join_room", { p_code: c, p_name: n })); ping(); await refresh(); }
+  catch(e){ if (/IME_ZAUZETO/.test(e.message || "")) pitajPovratak(c, n, done); else toast(errMsg(e)); }
+  finally { busy = false; }
+}
+function pitajPovratak(c, n, done){
+  sheet(`<h3>JESI LI TO TI?</h3><p class="muted"><b style="color:var(--text);overflow-wrap:anywhere">${esc(n)}</b> je već u ovoj sobi. Ako si ispao iz igre, vraćaš se na svoje mjesto.</p><button class="primary" id="y">Da, vrati me</button><button class="secondary" id="n">Ne, drugo ime</button>`, () => {
+    $("#n").onclick = () => { closeSheet(); const i = $("#name"); if (i) { i.focus(); i.select(); } };
+    $("#y").onclick = async () => {
+      closeSheet(); if (busy) return; busy = true;
+      try { done(await call("vrati_se", { p_code: c, p_name: n })); ping(); await refresh(); }
+      catch(e){ toast(e.code === "PGRST202" ? ERR.IME_ZAUZETO : errMsg(e)); }
+      finally { busy = false; }
+    };
+  });
 }
 
 // ---- Potvrda za 18+ ----
