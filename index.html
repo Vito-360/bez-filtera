@@ -214,6 +214,7 @@ button:disabled{background:var(--off);border-color:var(--off);color:var(--offtex
 .tspace{grid-column:1/-1;height:6px}
 .tstrip{grid-column:1/-1;height:6px;margin:0 -14px;background:var(--line)}
 .tstrip i{display:block;height:100%;width:100%;background:var(--yellow);transition:width .25s linear}
+.tipk .topbar{transform:translateY(var(--vv,0px))}
 .topbar.low{border-color:var(--warn)}
 .topbar.low .tnum{color:var(--warn)}
 .topbar.low .tstrip i{background:var(--warn)}
@@ -310,7 +311,7 @@ button:disabled{background:var(--off);border-color:var(--off);color:var(--offtex
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:16px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(13,11,20,0),var(--bg) 30%)}
 .bar .inner{max-width:492px;margin:0 auto}
 .note{background:var(--surf);border:2px solid var(--line);border-radius:6px;padding:14px;margin:12px 0;color:var(--muted);font-weight:700;font-size:16px;text-align:center}
-.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--warn);color:var(--onpink);border:2px solid var(--onpink);box-shadow:3px 3px 0 var(--cyan);padding:12px 18px;border-radius:6px;font-weight:700;font-size:16px;z-index:90;max-width:90%;text-align:center}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top) + var(--vv,0px));left:50%;transform:translateX(-50%);background:var(--warn);color:var(--onpink);border:2px solid var(--onpink);box-shadow:3px 3px 0 var(--cyan);padding:12px 18px;border-radius:6px;font-weight:700;font-size:16px;z-index:90;max-width:90%;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(5,4,10,.75);display:flex;align-items:flex-end;justify-content:center;z-index:85}
 .sheet{background:var(--surf);width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;border:2px solid var(--cyan);border-bottom:0;border-radius:12px 12px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 12px;font:15px/1.5 var(--pixel);color:var(--cyan)}
@@ -622,6 +623,12 @@ setTimeout(() => { if (bootWait) { bootWait = false; render(); } }, 5000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); if (wakeOn) lockWake(); } });
 // Prvi (i svaki sljedeći) dodir: ako je zaključavanje ekrana palo, traži ga ponovno. Neki preglednici traže dodir.
 document.addEventListener("pointerdown", () => { if (wakeOn && (!wakeLock || wakeLock.released)) lockWake(); }, { passive: true });
+
+// ---- Tipkovnica na iPhoneu pomakne stranicu prema gore, pa bi sat i poruke ostali izvan vidljivog dijela ----
+if (window.visualViewport) {
+  const vv = window.visualViewport, prati = () => { const o = Math.abs(vv.scale - 1) < .01 ? Math.max(0, Math.round(vv.offsetTop)) : 0, r = document.documentElement; r.style.setProperty("--vv", o + "px"); r.classList.toggle("tipk", o > 0); };
+  vv.addEventListener("resize", prati); vv.addEventListener("scroll", prati);
+}
 
 // ---- Ekran uvijek upaljen ----
 async function lockWake(){ try { if ("wakeLock" in navigator) { wakeLock = await navigator.wakeLock.request("screen"); } } catch(e){} }
@@ -1828,6 +1835,12 @@ function cvTekst(){
   const r = e.m.filter(m => m.k === "rusi").map(m => m.s);
   return x + (e.zajedno ? " Pijan pijanom, idu zajedno!" : "") + (r.length ? ` ${[...new Set(r)].map(igE).join(" i ")} natrag u kućicu!` : e.d === 6 && g.opet && g.pobjednik == null ? " Baca opet!" : "");
 }
+let cvSat = null;
+function cvDalje(ponovno){                                 // kad prikaz poteza istekne, odmah traži sljedeći potez
+  clearTimeout(cvSat); if (!S || !S.igra || gameOf() !== "covjece" || S.room.phase !== "ig_pokaz" || !S.room.ends_at) return;
+  const ms = new Date(S.room.ends_at).getTime() - Date.now() - offset;
+  cvSat = setTimeout(async () => { await refresh(); cvDalje(true); }, Math.max(ponovno ? 500 : 0, ms + 40));
+}
 async function cvAnim(){
   if (cvTek.radi) return;
   const g = igra(), e = g.ev, el = (m) => $(`#cv${m.s}_${m.f}`), brzo = REDUCED || document.hidden;
@@ -1845,10 +1858,11 @@ async function cvAnim(){
       k.innerHTML = cvKocka(e.d); await pauza(brzo ? 0 : 420);
     }
     const pr = (S.igra.ev.n === e.n ? S.igra.ev : e), koraci = pr.m.slice(cvTek.dio);
+    const cit = (pr.cit || 1.25) * 1000;                  // koliko stoji objašnjenje, određuje baza (_cv_gotov)
     let najava = cvTek.dio > 0 && pr.m.slice(0, cvTek.dio).some(m => m.k === "pomak");
     cvTek.dio = pr.m.length;
     const najavi = async () => { najava = true; const t = CV_T[pr.polje]; zvKorak();
-      const op = pr.polje === "zdr" ? (pr.skok > 0 ? "Prošlo je! Naprijed 5." : "Nije sjelo. Nazad 2.") : t[1]; await ban([pr.polje, t[0], op], brzo ? 1100 : 1250); };
+      const op = pr.polje === "zdr" ? (pr.skok > 0 ? "Prošlo je! Naprijed 5." : "Nije sjelo. Nazad 2.") : t[1]; await ban([pr.polje, t[0], op], cit); };
     for (const m of koraci) {
       if (!jos()) return;
       const x = el(m); x.style.zIndex = 5;
@@ -1863,8 +1877,8 @@ async function cvAnim(){
       }
       x.style.zIndex = "";
     }
-    if (jos() && koraci.length && pr.polje && pr.skok === undefined && !najava) {
-      if (pr.par) { const t = pr.par; await ban(["pp", "PIJAN PIJANOM", `${esc(igIme(t.s))} i ${t.w.map(w => esc(igIme(w[0]))).join(" i ")}. Kad ${esc(igIme(t.s))} sljedeći put baci, idu ${t.w.length > 1 ? "svi zajedno" : "zajedno"}.`], 1700); }
+    if (jos() && koraci.length && pr.polje && !najava) {
+      if (pr.par) { const t = pr.par; await ban(["pp", "PIJAN PIJANOM", `${esc(igIme(t.s))} i ${t.w.map(w => esc(igIme(w[0]))).join(" i ")}. Kad ${esc(igIme(t.s))} sljedeći put baci, idu ${t.w.length > 1 ? "svi zajedno" : "zajedno"}.`], cit); }
       else await najavi();
     }
     if (jos() && koraci.length && S.igra.pobjednik !== undefined && S.igra.pobjednik !== null) {
@@ -1887,7 +1901,7 @@ IG.covjece = {
     this.patch();
   },
   patch(){
-    const g = igra(), f = S.room.phase, novo = g.ev.n !== cvTek.n || g.ev.m.length > cvTek.dio;
+    const g = igra(), f = S.room.phase, novo = g.ev.n !== cvTek.n || g.ev.m.length > cvTek.dio; cvDalje();
     if (novo) { this.igraci(); $("#cvA").innerHTML = ""; document.querySelectorAll(".cvf.moze").forEach(x => x.classList.remove("moze")); document.querySelectorAll(".cvcilj").forEach(x => x.remove()); $("#cvM").innerHTML = `<span>${f === "ig_pokaz" ? cvTekst() : ""}</span>`; cvAnim(); return; }
     if (cvTek.radi) return;
     if (f !== "ig_pokaz") $("#cvB .cvkuca")?.remove();
@@ -2131,19 +2145,20 @@ IG.drzava = {
 // KALADONT
 // =====================================================================
 const KL_SRCE = [".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."], KL_PRAZNO = KL_SRCE.map(r => r.replace(/[rw]/g, "s"));
-let klPise = "", klPitaj = null;                           // što se tipka; pitanje "Jesi li mislio…?"
+let klPise = "", klPor = "", klPitaj = null;                           // što se tipka; pitanje "Jesi li mislio…?"
 const klKa = n => n.endsWith("ka");                          // riječ na KA odmah odnosi život
 const klNast = n => POD ? (POD.po.get(n.slice(-2)) || []).filter(x => !klKa(x)).length : 99;
 function klSalji(w, znana){ const n = igNorm(w); klPitaj = null; const po = igra().potez; igSigurno({ a: "rijec", w, znana, nast: klNast(n) }, () => igTraje() && S.room.phase === "ig_rijec" && igra().potez === po, () => { klPise = ""; }); }
+function klReci(t){ klPor = t; klPitaj = null; IG.kaladont.patch(); }      // razlog piše iznad polja, da se vidi i uz otvorenu tipkovnicu
 function klProbaj(){
-  const g = igra(), w = klPise.trim().toLowerCase(), n = igNorm(w);
-  if (!w) { toast(ERR.RIJEC_PRAZNA); return; }
-  if (!/^[a-zčćžšđ]+$/.test(w) || n.length < 3) { toast(ERR.SAMO_SLOVA); return; }
-  if (g.zs && n.slice(0, 2) !== g.zs) { toast(`Mora počinjati na "${g.zs.toUpperCase()}".`); return; }
-  if (g.bilo.includes(n)) { toast(ERR.VEC_BILO_K); return; }
-  if (n === "kaladont") { toast(ERR.KALADONT_KASNIJE); return; }
+  const g = igra(), w = ($("#klI") ? $("#klI").value : klPise).trim().toLowerCase(), n = igNorm(w); klPor = "";
+  if (!w) { klReci(ERR.RIJEC_PRAZNA); return; }
+  if (!/^[a-zčćžšđ]+$/.test(w) || n.length < 3) { klReci(ERR.SAMO_SLOVA); return; }
+  if (g.zs && n.slice(0, 2) !== g.zs) { klReci(`Riječ mora početi na ${g.zs.toUpperCase()}.`); return; }
+  if (g.bilo.includes(n)) { klReci(`Riječ „${w}” već je ${g.lanac.some(x => igNorm(x.w) === n) ? "u ovom lancu" : "bila u ovoj partiji"}.`); return; }
+  if (n === "kaladont") { klReci(ERR.KALADONT_KASNIJE); return; }
   if (!POD || POD.rj.has(n)) { klSalji(POD ? POD.rj.get(n) : w, !!POD); return; }
-  if (POD.ime.has(n)) { toast("Imena ne vrijede."); return; }
+  if (POD.ime.has(n)) { klReci(`„${w}” je ime, a imena ne vrijede.`); return; }
   if (klKa(n)) { klSalji(w, false); return; }
   const sl = n.length >= 4 ? (POD.po.get(n.slice(0, 2)) || []).filter(x => !g.bilo.includes(x) && igLev(x, n) === 1).sort((a, b) => b.length - a.length).slice(0, 3) : [];
   klPitaj = { w, sl: sl.map(x => POD.rj.get(x)) }; IG.kaladont.patch();
@@ -2166,12 +2181,12 @@ IG.kaladont = {
   bind(){
     podaci().then(() => { if (igTraje() && S.room.phase === "ig_info") { lastKey = ""; igKey = ""; } });
     document.querySelectorAll("[data-glas]").forEach(b => b.onclick = () => igraj({ a: "glas", da: b.dataset.glas === "1" }));
-    if ($("#klF")) { klPise = ""; klPitaj = null; const i = $("#klI"); i.focus({ preventScroll: true }); i.oninput = () => { klPise = i.value; if (klPitaj) { klPitaj = null; this.patch(); } }; $("#klF").onsubmit = e => { e.preventDefault(); podaci().then(klProbaj); };
+    if ($("#klF")) { klPise = ""; klPor = ""; klPitaj = null; const i = $("#klI"); i.focus({ preventScroll: true }); i.oninput = () => { klPise = i.value; if (klPitaj || klPor) { klPitaj = null; klPor = ""; this.patch(); } }; $("#klF").onsubmit = e => { e.preventDefault(); podaci().then(klProbaj); };
       $("#klN").onclick = () => igraj({ a: "neznam" }); this.patch(); }
   },
   patch(){
     $("#klS").innerHTML = this.srca(); const q = klPitaj;
-    $("#klP").innerHTML = !q ? "" : `<div class="klp">${q.sl.length ? `Jesi li mislio…?${q.sl.map((w, i) => `<button type="button" class="primary" data-sl="${i}">${esc(w)}</button>`).join("")}` : `„${esc(q.w)}” nije u rječniku.`}<button type="button" class="secondary" id="klSvoje">Pošalji „${esc(q.w)}”, ekipa odlučuje</button></div>`;
+    $("#klP").innerHTML = !q ? (klPor ? `<div class="klp" role="alert">${esc(klPor)}</div>` : "") : `<div class="klp">${q.sl.length ? `Jesi li mislio…?${q.sl.map((w, i) => `<button type="button" class="primary" data-sl="${i}">${esc(w)}</button>`).join("")}` : `„${esc(q.w)}” nije u rječniku.`}<button type="button" class="secondary" id="klSvoje">Pošalji „${esc(q.w)}”, ekipa odlučuje</button></div>`;
     document.querySelectorAll("[data-sl]").forEach(b => b.onclick = () => klSalji(klPitaj.sl[+b.dataset.sl], true)); $("#klSvoje") && ($("#klSvoje").onclick = () => klSalji(klPitaj.w, false));
   },
   kraj: () => igPob("pobjeđuje, svi ostali su bez života!", igra() && igra().rekord ? `<p class="igsub">Najduži lanac: ${igra().rekord} ${mnozina(igra().rekord, "riječ", "riječi", "riječi")}.</p>` : "")
